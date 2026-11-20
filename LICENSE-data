@@ -1,3 +1,5 @@
 The data files in data/ prepared by the authors (ratings, evidence notes, extraction data) are licensed under the
 Creative Commons Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 Short quotations from the reviewed papers remain under the copyright of their authors and publishers.
+
+The beam database (FRP_shear_database_v1.0.xlsx) reports experimental results from the original test reports listed in its References sheet, compiled via Di et al. (2025) and Mukhtar & Deifalla (2023); please cite these sources.
