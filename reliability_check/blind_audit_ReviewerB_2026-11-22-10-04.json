@@ -1,0 +1,3660 @@
+{
+ "reviewer": "Hydrogen",
+ "exported": "2026-11-22T10:04:22.243Z",
+ "form": "blind_audit_v1",
+ "sample_seed": 20261121,
+ "answers": {
+  "S001": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Appendix A lists 44 source papers with specimen counts summing to 634, but specimens are not listed or linked to their original reports one by one.",
+     "p": "Appendix A, p. 26"
+    },
+    "A2": {
+     "r": "Yes",
+     "e": "Stated criteria: (i) failed in shear, (ii) four-point bending static tests under simply supported boundary conditions and rectangular cross-section, and (iv) FRP-RC beams with (299) and without (335) stirrups; a/d 0.5-7 is descriptive.",
+     "p": "Sec. 2.1, pp. 3-4"
+    },
+    "A3": {
+     "r": "Partly",
+     "e": "Data Availability Statement says data are available from the corresponding author upon reasonable request; no specimen-level table or public repository is provided.",
+     "p": "Data Availability Statement, p. 26"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Two elements reported: (iv) Z-score standardization (Eq. 2) and (v) concrete strength harmonization fc = 0.8*fcu (Eq. 1); no duplicate check, outlier handling, or missing-value handling reported.",
+     "p": "Sec. 2.1, p. 3; Sec. 3, p. 6"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "No removals are mentioned, and the 44 sources in Appendix A sum to 634 specimens, matching the 634 sets (299 with + 335 without stirrups) used for modeling.",
+     "p": "Sec. 2.1, p. 4; Appendix A, p. 26"
+    },
+    "B1": {
+     "r": "Yes",
+     "e": "All 10 continuous inputs (a/d, d0, b, fcu, ffu, rho_f, Ef, ffv, rho_v, Efv) are defined with symbols, units, and ranges (Table 1), and the concrete strength basis is stated as standard cubic compressive strength fcu.",
+     "p": "Sec. 2.1, p. 3; Table 1, p. 4"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 10 inputs are geometric, material, and reinforcement properties known at the design stage.",
+     "p": "Sec. 2.1, p. 3; Table 1, p. 4"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Input choice is justified from the three shear resistance components (concrete, longitudinal reinforcement, stirrups; Fig. 1) and checked for multicollinearity (|r| < 0.85; Fig. 3).",
+     "p": "Sec. 2.1-2.2, pp. 3, 5-6"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Total shear capacity Vu (kN) is explicitly defined as the sum of concrete, longitudinal reinforcement, and stirrup contributions.",
+     "p": "Sec. 2.1, p. 3; Sec. 5.3, p. 24"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "Randomly split 7:1:2 into training (70%, ~444), validation (10%, ~63), and test (20%, ~127) sets out of 634 specimens, plus 10-fold CV and 10-subset LOSO CV.",
+     "p": "Sec. 3, p. 6; Sec. 3.3.1, pp. 11-12"
+    },
+    "D2": {
+     "r": "Yes",
+     "e": "Hyperparameters were tuned via CFO with 5x10-fold CV on training data and evaluated on the 10% validation set (which also determined ensemble weights W_MLP, W_XGBoost); the 20% test set was held out for final evaluation. Z-score scaling on the whole database does not by itself prevent Yes.",
+     "p": "Sec. 3, pp. 6-7; Sec. 3.1.6, pp. 9-10"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Reports tuning method (CFO), data used (5x10-fold CV on training set + validation set), and final optimal hyperparameters (Table 5), but omits the hyperparameter search space bounds.",
+     "p": "Sec. 3, p. 7; Sec. 3.3.2, Table 5, p. 13"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Table 6 reports Train and Test MAE, MAPE, MSE, RMSE, and R2 separately, but omits mean and SD/COV of Vexp/Vpred on the test set.",
+     "p": "Sec. 4.1, Table 6, p. 17"
+    },
+    "D5": {
+     "r": "Partly",
+     "e": "Table 4 reports mean, SD, and COV of MAE across 5 runs of 10-fold CV on the training set (used for tuning), and Fig. 6b shows LOSO CV only in a figure; no spread is reported for the 20% test set.",
+     "p": "Sec. 3.3.1, Table 4, p. 11; Fig. 6b, p. 12"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against named codes with editions (ACI 440.1R-15, CSA S806-12, GB 50608-2020, Model I [50]), but evaluation in Table 8 is on the complete dataset (including training data) rather than the unseen test set, and safety factor treatment in calculations is not explicitly stated.",
+     "p": "Sec. 4.2, Tables 7-8, pp. 17-19"
+    },
+    "D7": {
+     "r": "Partly",
+     "e": "Leave-One-Study-Out (LOSO) 10-subset CV was conducted, but related studies from the same year/group were not always grouped together, hyperparameters were not re-tuned inside the folds, and results are shown only in a figure (Fig. 6b).",
+     "p": "Sec. 3.3.1, p. 12; Fig. 6b, p. 12"
+    },
+    "D8": {
+     "r": "Yes",
+     "e": "Overfitting controls include 10-fold CV, L2 regularization (Lambda=0.031749 in MLP), and depth/child/early-stop limits (XGBoost); Train vs Test metrics are reported in Table 6 and discussed in Sec. 4.1.",
+     "p": "Table 5, p. 13; Sec. 4.1, pp. 15, 17"
+    },
+    "E1": {
+     "r": "No",
+     "e": "The final MLP-XGBoost model's code, weights, and trees are not publicly available (data on request only); Eq. (18) is a separate simplified SHAP regression formula, not the MLP-XGBoost ensemble.",
+     "p": "Sec. 5.3, p. 23; Data Availability, p. 26"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names MATLAB Statistics and Machine Learning Toolbox, but omits software version numbers and random seeds.",
+     "p": "Sec. 3.3.2, p. 13"
+    },
+    "F1": {
+     "r": "Yes",
+     "e": "SHAP parametric trends are examined across all 10 variables (Fig. 14) and compared with mechanics (e.g., a/d arch-to-beam transition, d0 size effect, stirrup confinement, and rho_f over-reinforcement).",
+     "p": "Sec. 5.2-5.3, pp. 20-21; Fig. 14, pp. 22-23"
+    },
+    "F2": {
+     "r": "Yes",
+     "e": "States the model is valid only within the scope of the current rectangular-beam database and discusses limitations (limited extreme-condition data, rectangular cross-sections only, database size/quality).",
+     "p": "Sec. 7, p. 25"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level data table or supplement is provided (Appendix A only lists 44 source references with specimen counts).",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Includes deep beams (a/d down to 0.5; 53.89% have a/d 1-2.5), steel-fiber/geopolymer/UHPC/recycled concretes ([4],[64],[68],[69],[80],[90],[93]), prestressed beams ([71],[76]), and SFCB ([92])."
+    },
+    "F-SCOPE-OWN": {
+     "r": "Yes",
+     "n": "Sec. 2.1 claims simply supported FRP-RC beams, yet Appendix A includes two-span continuous beams ([73] Peng et al. 2023), externally NSM/EB FRP-strengthened RC beams ([84],[85]), and SFCB ([92])."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Eq. (1) defines fc as cylinder strength while text calls it axial compressive strength; Eq. (16) mixes fcm and fcu; Eq. (13) ln(1.97888*ln(a/d)) is undefined for a/d<=1; Fig. 3 caption labels both Pearson and Spearman as Pearson; p. 18 says CSA S806-12 exceeds bond strength."
+    },
+    "F-SPIN": {
+     "r": "Yes",
+     "n": "Abstract and Sec. 7 claim the model and SHAP formula can be used as a reliable tool for routine structural calculations, shear capacity verification, and optimal design without test-set Vexp/Vpred statistics or safety calibration."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Final 7:1:2 split, CFO tuning, and MLP-XGBoost training were run once without reporting random seeds."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Appendix A includes overlapping test series from the same groups: Jumaa & Yousif [66],[82]; Abed/El Refai [65],[69],[79]; Al-Hamrani & Alnahhal [70],[94]; Zhou/Lv [74],[96]."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective reporting of best seed or edited test set."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Database compiled from 44 primary references, not taken from another included study in Table 2."
+    },
+    "F-BASE": {
+     "r": "No",
+     "n": "DT, RF, LightGBM, MLP, and XGBoost were all tuned with CFO on the same 7:1:2 split."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Model formulations match their stated names."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "A 20% hold-out test set was used rather than CV-only evaluation."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report on the same model and data in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S002": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Reuses Peng et al. [7] (754 tests) filtered to 304 specimens via 4 stated criteria, but neither the 304 retained specimens nor the removed specimens are itemized.",
+     "p": "Sec. 1, p. 2; Sec. 5.1, p. 5"
+    },
+    "A2": {
+     "r": "Yes",
+     "e": "All four elements stated: (i) shear failure mode only, (ii) simply supported beams/members, (iii) a/d >= 2.5 (deep beams excluded), and (iv) no transverse stirrups, FRP bars (GFRP/CFRP/BFRP/AFRP), NW/LW concrete.",
+     "p": "Sec. 5.1, Table 3, p. 5"
+    },
+    "A3": {
+     "r": "No",
+     "e": "No specimen-level data or availability statement for the filtered 304-specimen database (Data Availability links only to the OSF software and Appendix weights).",
+     "p": "Data Availability, p. 22"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Reports Min-Max scaling (Eq. 23) and exclusion of ag due to inconsistent reporting across studies, but omits duplicate-checking rules, outlier handling, and concrete strength convention harmonization.",
+     "p": "Sec. 5.2, p. 6; Sec. 5.4, p. 7"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "754 initial tests filtered strictly by stated eligibility criteria (no stirrups, a/d >= 2.5, shear failure) down to 304 specimens; no target-based removals.",
+     "p": "Sec. 5.1, p. 5"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "All 6 inputs (d, bw, a, f'c, Ef, rho_f) have symbols, definitions, units, and ranges (Table 4, Notation), but the basis of concrete strength f'c (cylinder vs cube) is not stated.",
+     "p": "Sec. 5.2, Table 4, p. 6; Notation, p. 22"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 6 inputs (d, bw, a, f'c, Ef, rho_f) are geometric and material properties known at the design stage.",
+     "p": "Sec. 5.2, Table 4, p. 6"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Input choice is justified from shear transfer mechanisms and code parameters (Table 2), with explicit rationale for omitting Af and ag.",
+     "p": "Sec. 3, pp. 2-3; Sec. 5.2, pp. 5-6"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Target is explicitly defined as total shear force at failure Vc (kN), including beam self-weight, for beams without stirrups.",
+     "p": "Sec. 5.2, p. 6; Notation, p. 22"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "Stratified Shuffle Split (5 quantile strata on rho_f) into 68% train (~207), 16% val (~48), and 16% test (~49) out of 304, plus 5-fold CV.",
+     "p": "Sec. 5.5, p. 7; Sec. 5.7, p. 8"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Grid search for Nh and L2 penalty alpha used 5-fold CV across the full 304-specimen database (including the 16% test set of the 68/16/16 split) before evaluating the final 68/16/16 model.",
+     "p": "Sec. 5.3, p. 7; Sec. 5.7, p. 8; Sec. 6, p. 9"
+    },
+    "D3": {
+     "r": "Yes",
+     "e": "Reports tuning method (grid search), search space (Nh in {3,5,7,10}, alpha in {1e-4,1e-3,1e-2}), objective/data (MAE via 5-fold CV), and final hyperparameters (Table 5).",
+     "p": "Sec. 5.3, Table 5, p. 7"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Table 10 reports Test R2, RMSE, COV(%), and MAE separately from Val and Train, but omits Test mean of Vexp/Vpred (which is only reported for the full 304-specimen dataset in Table 11).",
+     "p": "Sec. 6, Table 10, p. 9; Table 11, p. 14"
+    },
+    "D5": {
+     "r": "Partly",
+     "e": "Table 9 reports per-fold R2, RMSE, MAE for 5-fold CV (used for tuning/solver comparison), and Sec. 6.2 shows 50-seed ensemble 95% CIs only in a figure; no numerical spread is given for test accuracy.",
+     "p": "Sec. 5.7, Table 9, p. 9; Sec. 6.2, p. 12"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against 13 named codes/equations with editions and explicitly sets safety factors to 1.0, but evaluates all models on the full dataset (N=304) including training data.",
+     "p": "Sec. 7.1-7.2, Tables 1 & 11, pp. 3, 12-14"
+    },
+    "D7": {
+     "r": "No",
+     "e": "No external validation; only internal 5-fold CV and 68/16/16 split of the 304-specimen dataset.",
+     "p": "Sec. 5.5, 5.7, pp. 7-8"
+    },
+    "D8": {
+     "r": "Partly",
+     "e": "Uses L2 regularization (alpha=0.001) and early stopping on validation set, and reports Train vs Test metrics in Table 10, but does not discuss the train-test accuracy gap in text.",
+     "p": "Sec. 5.3, 5.5, p. 7; Table 10, p. 9"
+    },
+    "E1": {
+     "r": "Yes",
+     "e": "Appendix provides exact Min-Max bounds, all 6-5-1 weights and biases to 6 decimal places, activation functions, and a verified numerical example, plus OSF software link.",
+     "p": "Data Availability, p. 22; Appendix, pp. 22-24"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names Matplotlib (implying Python), but omits library/software versions and random seeds.",
+     "p": "Sec. 8.2, p. 20"
+    },
+    "F1": {
+     "r": "Yes",
+     "e": "Permutation feature importance and PDPs (Figs. 6-9) examine all 6 variables and compare sensitivities with shear mechanics (size effect, aggregate interlock, dowel action saturation).",
+     "p": "Sec. 6.1, pp. 10-12; Sec. 7.2, pp. 16-17"
+    },
+    "F2": {
+     "r": "Yes",
+     "e": "Explicitly bounds validity to training parameter ranges (f'c 20-102 MPa, a/d >= 2.5, etc.) and discusses limitations (omission of ag, limited UHPC/large-scale tests, need for resistance factors).",
+     "p": "Sec. 9, p. 21"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level data table is provided in the paper (reuses filtered subset of Peng et al. [7]).",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Includes lightweight concrete (~7.2%), T- and I-sections (~3.9%, Table 3), one-way slabs (via Peng et al. [7]), and rho_f up to 11.46% (>10%, Table 4)."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "All included subgroups (slender a/d>=2.5, no stirrups, NW/LW, rect/T/I) match the paper's own stated scope."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Eq. (15) writes sigmoid as 1/(1+e^{net_i}) missing the minus sign (unlike Appendix p. 23 which uses 1/(1+e^{-Sum_j}))."
+    },
+    "F-SPIN": {
+     "r": "No",
+     "n": "Explicitly notes the model does not replace engineering judgment and requires resistance reduction factors for design."
+    },
+    "F-RUN": {
+     "r": "No",
+     "n": "5-fold CV and a 50-seed ensemble (Sec. 6.2) were run in addition to the final 68/16/16 model."
+    },
+    "F-DUP": {
+     "r": "No",
+     "n": "No specimen-level list to identify duplicates; Peng et al. [7] is described as 304 unique tests."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective reporting of best seed or edited test set."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Peng et al. [7] is not in the 22-study list."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "Compares three optimizers (L-BFGS, SGD, Adam) on the same ANN architecture, not other ML model families."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Model formulation matches standard MLP with sigmoid hidden and linear output layers."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "A 68/16/16 split was used for final evaluation."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S004": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Appendix A lists 9 sources (8 literature + this study) with specimen counts and Vexp ranges, but does not link specimens one by one.",
+     "p": "Appendix A, p. 21"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "States (i) shear failure tests and (iv) SFCB-reinforced rectangular beams with/without stirrups, but omits loading/support criteria for the literature database and any a/d limit.",
+     "p": "Sec. 1, p. 2; Sec. 5.2, p. 15"
+    },
+    "A3": {
+     "r": "Partly",
+     "e": "Own 8 beam tests are tabulated (Tables 1 & 7), while the compiled 155/156-beam database is only available on request.",
+     "p": "Tables 1 & 7, pp. 3, 9; Data Availability, p. 21"
+    },
+    "A4": {
+     "r": "No",
+     "e": "No duplicate check, outlier handling, missing-value handling, scaling, or concrete strength convention harmonization reported for GAM.",
+     "p": "Sec. 5.1-5.2, pp. 14-15"
+    },
+    "A5": {
+     "r": "Unclear",
+     "e": "No removals are mentioned, but the number of specimens is inconsistent: 155 in Intro (p. 2) and Appendix A sum (155) vs 156 in Abstract (p. 1) and Sec. 5.2 (p. 15).",
+     "p": "Abstract, p. 1; Sec. 1, p. 2; Sec. 5.2, p. 15; Appendix A, p. 21"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "Lists 10 inputs with symbols and ranges (Table 9), but omits units in Table 9/Sec. 5.1, uses inconsistent symbols (ffy/ffu, fyv/ffv, Eyv/Efv), and does not state concrete strength basis (cube vs cylinder) for the database.",
+     "p": "Sec. 5.1, p. 14; Table 9, p. 17"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 10 inputs (a/d, b, d0, fcm, rho_f, ffy/ffu, Ef, rho_v, fyv/ffv, Eyv/Efv) are design-stage geometric and material parameters.",
+     "p": "Sec. 5.1, p. 14; Table 9, p. 17"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Inputs justified from shear resistance mechanisms (Fig. 18) and checked for multicollinearity (|r| < 0.85, Fig. 19).",
+     "p": "Sec. 5.1, pp. 14-15"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Target is total shear capacity Vu = Vc + Vs (kN).",
+     "p": "Sec. 5.1, p. 14; Appendix A, p. 21"
+    },
+    "D1": {
+     "r": "Partly",
+     "e": "States 80% training, 10% validation, and 10% testing (plus 10-fold CV), but omits the partitioning method (random vs stratified).",
+     "p": "Sec. 5.2, p. 15"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Does not state which subset was used for grid search, and Table 10 reports GAM accuracy (R2=0.924, MAE=21.018, RMSE=28.726) on the whole dataset including training data rather than an unseen test set.",
+     "p": "Sec. 5.2, p. 15; Table 10, p. 19"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Reports tuning method (grid search), search space (Table 8), and final values (Table 8), but omits the tuning objective and which data subset was used.",
+     "p": "Sec. 5.2, Table 8, p. 15"
+    },
+    "D4": {
+     "r": "No",
+     "e": "Table 10 reports Mean, SD, COV, R2, MAE, RMSE for GAM on the whole dataset; no separate unseen test-set accuracy is reported.",
+     "p": "Sec. 5.4, Table 10, p. 19"
+    },
+    "D5": {
+     "r": "Partly",
+     "e": "10-fold CV results are shown only in Fig. 20 (stating folds varied within 15% of the mean) without numerical SD, COV, or per-fold values.",
+     "p": "Sec. 5.2, p. 15; Fig. 20, p. 17"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against named codes with editions (ACI 440.1R-15, ISIS 2007, GB 50608-2020, Shoukang Li [47]), but evaluates on the whole dataset (including training data) and does not state safety factor treatment.",
+     "p": "Sec. 5.3-5.4, Table 10, pp. 16-19"
+    },
+    "D7": {
+     "r": "No",
+     "e": "No external validation; only internal 80/10/10 split and 10-fold CV.",
+     "p": "Sec. 5.2, p. 15"
+    },
+    "D8": {
+     "r": "Partly",
+     "e": "Smoothing penalty lambda controls overfitting in GAM, but training vs test accuracy gap is neither reported nor discussed.",
+     "p": "Sec. 5.2, p. 15; Table 10, p. 19"
+    },
+    "E1": {
+     "r": "No",
+     "e": "The final GAM model's code and fitted spline coefficients are not provided (data on request only); Eq. (17) is a separate simplified empirical regression formula.",
+     "p": "Sec. 5.2, p. 15; Data Availability, p. 21"
+    },
+    "E2": {
+     "r": "No",
+     "e": "Neither software/libraries nor versions nor random seeds are reported for the GAM (SPSS is only mentioned for Eq. 14).",
+     "p": "Sec. 5.2, p. 15; Sec. 5.5, p. 18"
+    },
+    "F1": {
+     "r": "No",
+     "e": "SHAP analysis (Fig. 22) ranks feature importance, but does not examine or compare variable trends against mechanics expectations.",
+     "p": "Sec. 5.4, p. 17; Fig. 22, p. 19"
+    },
+    "F2": {
+     "r": "Yes",
+     "e": "Explicitly states the model's accuracy is only applicable within the parameter scope of this study (unvalidated outside) and discusses limitations (small database, narrow parameter range).",
+     "p": "Sec. 7, pp. 20-21"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level data table is provided for the 155/156-beam database (only own 8 beams in Tables 1 & 7 and study-level counts in Appendix A).",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Database consists of steel-FRP composite bar (SFCB) beams rather than pure FRP bars, plus deep beams (a/d down to 0.610, Table 9) and coral aggregate / seawater sea-sand concrete."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Database matches the paper's own stated scope of SFCB-reinforced concrete beams."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Database count is 155 in Intro (p. 2) and Appendix A sum vs 156 in Abstract/Sec. 5.2; Table 7 Vu=225.34 kN vs Appendix A 255.34 kN; symbol mismatches (ffy/ffu, fyv/ffv, Eyv/Efv); Conclusion 3 says 'stirrup ratios of 1 and 2' (meaning a/d=1,2)."
+    },
+    "F-SPIN": {
+     "r": "No",
+     "n": "Conclusions and Sec. 7 are measured and explicitly note narrow parameter validity."
+    },
+    "F-RUN": {
+     "r": "NA",
+     "n": "GAM fitting via penalized likelihood/grid search is deterministic, and 10-fold CV was performed."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Appendix A includes overlapping Southeast University test series: Fan et al. [54] (2020) and [55] (2021) (both 59/62-242.5 kN), plus Qin et al. [52] and You [53]."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective presentation of folds or seeds reported."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "None of the 9 sources in Appendix A are in the 22-study list."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "No other ML models are compared (only GAM vs design codes and empirical Eq. 17)."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "GAM formulation matches standard smoothing-spline GAM."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "80/10/10 split was used alongside 10-fold CV."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report on the same model and data in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S009": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Cites 8 sources for the 54 beams without a specimen-level list (and two cited papers, Akbar et al. 2023 and Chenggong et al. 2022, are not UHPC beam shear test reports).",
+     "p": "Sec. 3, pp. 5-6"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "States GFRP-reinforced UHPC I-shaped beams with 0-2% admixture (iv), but omits failure mode (i), loading/support (ii), and numerical a/d limit (iii).",
+     "p": "Sec. 3, pp. 5-6"
+    },
+    "A3": {
+     "r": "Partly",
+     "e": "Data availability states datasets are not publicly available now but are available from the corresponding author on reasonable request.",
+     "p": "Data availability, p. 19"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Reports two elements: (iii) missing value handling via XGBoost sparsity-aware splitting (Sec. 3.1) and (iv) Z-score normalization (Eq. 4); no duplicate check, outlier handling, or concrete strength conversion.",
+     "p": "Sec. 3.1, pp. 6-8"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "No removals are mentioned and all 54 compiled observations are used for modeling.",
+     "p": "Abstract, p. 1; Sec. 3, p. 5"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "Lists 11 inputs with units and ranges (Table 2), including both cubic (fc) and cylinder (fcc) concrete strengths, but has contradictions (Ve min=0.0 kN, S min=0.0, rho_s vs rho_f/pf, Fig. 4 says 8 inputs vs 11 in Table 3).",
+     "p": "Sec. 3, Table 2, p. 6; Fig. 4, p. 10"
+    },
+    "B2": {
+     "r": "No",
+     "e": "Includes theta (angle between compressive stress and beam axis, ranging 23.0 to 67.0 degrees in Table 2), which is a post-test measured diagonal crack/strut angle rather than a design-stage input.",
+     "p": "Sec. 3, Table 2, p. 6"
+    },
+    "B3": {
+     "r": "Partly",
+     "e": "States the 11 inputs are used in conventional design codes, though fiber volume rho_f and measured theta are not standard code inputs and no detailed rationale is given.",
+     "p": "Sec. 3, p. 6"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Target is experimental total shear capacity Ve (kN) for beams with and without stirrups.",
+     "p": "Sec. 3, Table 2, p. 6"
+    },
+    "D1": {
+     "r": "Partly",
+     "e": "States 70/30 train/test split out of 54 specimens (~38/16) plus 5-fold CV on training data, but does not state the splitting method (random vs stratified).",
+     "p": "Sec. 5.1-5.2, pp. 11-12"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Sec. 5.2 explicitly states the 70/30 split was selected from various splits because it produced the best regression accuracy (violating f); missing-data handling and Z-score scaling were also applied to the full database before splitting.",
+     "p": "Sec. 3.1, pp. 6-8; Sec. 5.2, p. 12"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Reports tuning method (Random Search), data used (5-fold CV on 70% training data), and final hyperparameters (Table 3), but omits the hyperparameter search space bounds and explicit tuning objective.",
+     "p": "Sec. 5.1, p. 11; Table 3, p. 12"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Table 4 reports Training-70% and Testing-30% R2, MAE, MSE, and RMSE separately, but omits test-set mean and SD/COV of Vexp/Vpred (Table 5 is not tied to the test subset).",
+     "p": "Sec. 5.2, Table 4, p. 12; Table 5, p. 17"
+    },
+    "D5": {
+     "r": "Partly",
+     "e": "5-fold CV was performed on training data with only the average reported; no spread across folds, splits, or seeds is reported.",
+     "p": "Sec. 5.1, pp. 11-12"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares with named codes (ACI 318M-14, Eurocode 2; Fig. 9 also mentions AFGC-2013), but the subset used in Table 5 is not stated and safety factor treatment is not reported.",
+     "p": "Sec. 5.3, Table 5, pp. 15-17"
+    },
+    "D7": {
+     "r": "No",
+     "e": "No external validation; only internal 70/30 split and 5-fold CV.",
+     "p": "Sec. 5.1-5.2, pp. 11-12"
+    },
+    "D8": {
+     "r": "Partly",
+     "e": "XGBoost uses regularization (gamma=900, max_depth=8, Table 3) and 5-fold CV, and Table 4 reports Train (R2=1, RMSE=17.66) vs Test (R2=0.85, RMSE=76.57), but text does not discuss the large overfitting gap.",
+     "p": "Table 3-4, p. 12; Sec. 5.2, p. 14"
+    },
+    "E1": {
+     "r": "No",
+     "e": "No public code, trained XGBoost trees/weights, or closed-form equation is provided.",
+     "p": "Data availability, p. 19"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names Python, but omits library/software versions and random seeds.",
+     "p": "Sec. 5.2, p. 12"
+    },
+    "F1": {
+     "r": "No",
+     "e": "SHAP analysis (Fig. 11) describes directional effects of rho_f, fcc, d, lambda, and theta, but does not compare them against mechanics or design codes.",
+     "p": "Sec. 5.5, pp. 18-19"
+    },
+    "F2": {
+     "r": "Partly",
+     "e": "Notes that UHPC has limited tests requiring future study, but does not state an explicit range of validity as a limit of use.",
+     "p": "Sec. 6, p. 19"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level data table is provided in the paper.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Includes UHPC with steel fibers (rho_f up to 4.5%), I-shaped sections (bw 50-150 mm), deep beams (lambda 1.2-3.5), and stirrups."
+    },
+    "F-SCOPE-OWN": {
+     "r": "Yes",
+     "n": "Claims GFRP-bar reinforced UHPC I-shaped beams, but the 8 cited sources in Sec. 3 include crumb rubber concrete (Akbar et al. 2023), coral concrete oxygen diffusion (Chenggong et al. 2022), and steel-reinforced HSFRC/UHPC beams (Ashour et al. 1992, Mészöly & Randl 2018, Bahij et al. 2018)."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Table 2 Ve min=0.0 kN; Table 4 vs text R2 discrepancies (XGBoost Train 1 vs 0.99, RF 1 vs 0.95, ANN 0.9 vs 0.87, SVM 0.8 vs 0.85); Table 5 vs text RF mean (0.191) and XGBoost variance (0.915); Fig. 4 says 8 inputs vs 11; Fig. 9a-b text says AFGC-2013 vs Table 5 ACI318M-14."
+    },
+    "F-SPIN": {
+     "r": "Yes",
+     "n": "Conclusion 2 claims XGBoost was most reliable with R2=0.99, RMSE=17.66 kN, MAE=13.89 kN (quoting training metrics while test R2=0.85, RMSE=76.57 kN)."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Single 70/30 split run reported without random seeds."
+    },
+    "F-DUP": {
+     "r": "No",
+     "n": "No specimen-level data or overlapping group reports among the 8 cited sources."
+    },
+    "F-SEL": {
+     "r": "Yes",
+     "n": "Sec. 5.2 explicitly states the 70/30 split was chosen among various splits because it produced the best regression accuracy."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "None of the 8 cited sources are in the 22-study list."
+    },
+    "F-BASE": {
+     "r": "No",
+     "n": "ANN, SVM, XGBoost, and RF were all tuned with Random Search + 5-fold CV on the same 70/30 split."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Model formulations match their stated names."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "A 70/30 train/test split was used."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S020": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Table 2 cites 42 references with member counts summing to 269, but specimens are not listed or linked to sources one by one.",
+     "p": "Table 2, p. 4"
+    },
+    "A2": {
+     "r": "Yes",
+     "e": "All four elements stated: (i) failed in shear mode, (ii) 230 simply supported beams and 39 one-way slabs under 3- or 4-point bending, (iii) slender a/d >= 2.5, and (iv) FRP rebars without transverse reinforcement.",
+     "p": "Sec. 3, p. 2"
+    },
+    "A3": {
+     "r": "No",
+     "e": "Data Availability states data are included in the article, but Table 2 provides only study-level ranges/means, not specimen-level data.",
+     "p": "Table 2, p. 4; Data Availability, p. 13"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Only linear normalization (Eq. 4) is reported; no duplicate check, outlier handling, missing-value handling, or concrete strength convention harmonization.",
+     "p": "Sec. 4.3, p. 5"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "No removals are mentioned and Table 2 counts sum to 269 (230 beams + 39 slabs), matching the database used for modeling.",
+     "p": "Sec. 3, p. 2; Table 2, p. 4"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "All 6 inputs (f'c, d, b/bw, a/d, rho_f, Ef) have symbols, units, and ranges (Table 2), but the basis of concrete strength f'c (cylinder vs cube) is not stated.",
+     "p": "Sec. 1, p. 1; Table 2, p. 4"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 6 inputs (f'c, d, bw, a/d, rho_f, Ef) are geometric and material properties known at the design stage.",
+     "p": "Sec. 1, p. 1; Sec. 4.3, p. 5"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Inputs are justified from prior shear literature as the main parameters governing shear strength of FRP-RC beams without stirrups.",
+     "p": "Sec. 1, pp. 1-2; Sec. 4.3, p. 5"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Target is explicitly defined as shear strength Vc (kN) of FRP-RC members without stirrups.",
+     "p": "Sec. 1, p. 2; Table 2, p. 4"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "Data divided arbitrarily (randomly) into 70% training (~189), 15% validating (~40), and 15% testing (~40) out of 269 specimens.",
+     "p": "Sec. 4.3, p. 5"
+    },
+    "D2": {
+     "r": "No",
+     "e": "ANN architecture was selected by trial and error based on training and testing, data partitioning was chosen based on model performance after numerous trials, and Table 4 reports accuracy on the entire 269-specimen database.",
+     "p": "Sec. 4.3, p. 5; Sec. 7, Table 4, pp. 9, 11"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "States trial-and-error tuning for hidden neurons, epoch, momentum rate, and learning rate, but omits search space, objective/data details, and final epoch/momentum/learning rate values (only 6-13-1 architecture is given).",
+     "p": "Sec. 4.3, p. 5"
+    },
+    "D4": {
+     "r": "No",
+     "e": "Table 4 and Fig. 7 report metrics only for the entire 269-specimen database; no separate test-set accuracy is reported.",
+     "p": "Fig. 7, p. 10; Table 4, p. 11"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Single run/split reported without any spread across folds, splits, or seeds.",
+     "p": "Sec. 4.3, p. 5; Table 4, p. 11"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against 7 named codes with editions and 6 published equations, but evaluates on the whole 269-specimen database (including training data) and does not state how safety factors were treated.",
+     "p": "Sec. 7, Table 4, pp. 9, 11"
+    },
+    "D7": {
+     "r": "No",
+     "e": "No external validation; only internal 70/15/15 split of the 269-specimen database.",
+     "p": "Sec. 4.3, p. 5"
+    },
+    "D8": {
+     "r": "No",
+     "e": "No overfitting control is described for ANN, and training vs test accuracy are neither reported separately nor discussed.",
+     "p": "Sec. 4.3, p. 5; Table 4, p. 11"
+    },
+    "E1": {
+     "r": "Partly",
+     "e": "Eq. (5) gives all 6-13-1 ANN weights and biases, but normalization Eq. (4) has a sign typo (xmin-xmax), conflicts with text ('0 to 1' vs 0.2-0.8), and omits exact training-set min/max bounds (and does not reproduce Fig. 8).",
+     "p": "Sec. 4.3, Eqs. (4)-(5), pp. 5-6"
+    },
+    "E2": {
+     "r": "No",
+     "e": "Software/libraries, versions, and random seeds are not reported for the ANN model (only GeneXproTools 5.0 is named for GEP).",
+     "p": "Sec. 4.3, p. 5; Sec. 5.3, p. 7"
+    },
+    "F1": {
+     "r": "Yes",
+     "e": "Sec. 8 conducts a parametric study across all 6 variables (Figs. 8-9) including normalized size effect, comparing trends against ACI 440-15, JSCE-97, CSA S806-12, and prior studies.",
+     "p": "Sec. 8, pp. 10-13"
+    },
+    "F2": {
+     "r": "Yes",
+     "e": "States ANN is only valid within the range of training data (Sec. 8, p. 11) and notes sparse data limitation for rho_f > 0.03 requiring further study (Conclusion v).",
+     "p": "Sec. 8, p. 11; Sec. 9, p. 13"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level data table is provided in the paper (Table 2 only gives study-level ranges for 42 references).",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Table 2 includes 39 one-way slabs (bw up to 1000 mm in [31],[41],[55]) and basalt fiber-reinforced concrete beams ([58] Issa et al. 2015)."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "One-way slabs and a/d >= 2.5 without stirrups match the paper's stated scope in Sec. 3."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Eq. (4) has denominator xmin-xmax and scales to [0.2,0.8] while text says (0 to 1); Table 2 Maximum row lists Vexp=232 kN while [54] has 264.8 kN and Fig. 7 plots >250 kN; Conclusion (i) SD for NLR 0.173 vs Table 4 0.174; Fig. 8 labels Ef in MPa."
+    },
+    "F-SPIN": {
+     "r": "Yes",
+     "n": "Abstract and Conclusions claim ANNs showed 'superiority in accuracy and efficiency' and NLR is 'accurate, consistent, and simple to use for the general application' using whole-database metrics without test-set reporting or safety calibration."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Single ANN run reported without random seeds."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Table 2 includes overlapping test series from the same groups: Yost et al. [2] & Gross et al. [36]; Alam & Hussein [1] & [53]; Kilpatrick & Easden [42] & Dawborn & Kilpatrick [46]; El Refai & Abed [59] & Jumaa & Yousif [60]."
+    },
+    "F-SEL": {
+     "r": "Yes",
+     "n": "Sec. 4.3 states data partitioning was chosen based on model performance after numerous trials."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Compiled from 42 primary references; none of the included studies in Table 2 of the manuscript are listed as the source of the 269-specimen database."
+    },
+    "F-BASE": {
+     "r": "No",
+     "n": "ANN, GEP, and NLR were evaluated on the same 269-specimen database."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Model formulations match their stated names."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "A 70/15/15 split was used."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S021": {
+   "items": {
+    "A1": {
+     "r": "Yes",
+     "e": "Table A1 lists all 93 FE models (01-84 newly generated, 85-93 from [49] per Table 1); Table 5 links all 43 experimental test beams (IDs 94-136) to 5 source papers ([42], [34], [1], [33], [63]).",
+     "p": "Table 1 p.5; Table 5 p.10; Table A1 pp.14-15"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "States deep beams without stirrups (a/h 0.5-2.0 in FE, a/d <= 2.0 / a/h < 2.0) with GFRP/CFRP/AFRP bars, but does not state a failure-mode restriction (only shear failures kept).",
+     "p": "Sec. 1 pp.1-2; Sec. 3.1 p.5; Table 2 p.5"
+    },
+    "A3": {
+     "r": "Partly",
+     "e": "Table A1 (93 FE) and Table 5 (43 exp) omit b, d, h, L, and a per specimen (only Group 1-12 b x h x L in Table 1; Group 13 unmapped; d never given); Data Availability says 'upon reasonable request'.",
+     "p": "Table 1 p.5; Table 5 p.10; Table A1 pp.14-15; p.14"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Reports z-score normalization x'_i = (x_i - mean)/sd; does not report duplicate checks, outlier handling, missing-value handling, or concrete strength basis harmonization.",
+     "p": "Sec. 4.2 pp.5-6"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "All 93 FE models ran without numerical instabilities and all 93 FE + 43 experimental beams were retained with no error-based exclusions.",
+     "p": "Sec. 3.2 p.5; Sec. 4.2 p.5"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "Table 3 lists symbols and units, and Tables 1-2/Fig. 4 give ranges for most inputs, but range of shear span a (mm) is missing, Table 1 mislabels h as d (300-1731 mm), and concrete strength basis (cylinder vs cube) is not stated.",
+     "p": "Table 1 p.5; Table 2 p.5; Table 3 p.7; Fig. 4 p.8"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All inputs in Eq. (4) (fc, d, b, a, ffrp, L) are geometric or material properties known at design stage (epsilon_FRP in Tables 3/5/A1 is material rupture strain fFRP/EFRP, not a post-test beam measurement).",
+     "p": "Table 3 p.7; Eq. (4) p.8"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Selects 5 features via Higher-Order Stepwise Regression (HOSR) on the 93-beam training set and explicitly excludes Ec and Efrp due to 0.99 collinearity with fc and ffrp.",
+     "p": "Sec. 4.2 pp.6, 8"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Predicted quantity is explicitly defined as maximum/characteristic shear capacity VRk,cp in kN for deep beams without stirrups.",
+     "p": "Sec. 4.1 p.5; Table 3 p.7; Eq. (4) p.8"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "Grouped by source: 93 FE beams used for training and 43 experimental beams from 5 papers used for blind testing (though Sec. 5.6a confusingly mentions an unshown 15% internal split).",
+     "p": "Sec. 4.2 p.5; Sec. 5 p.11; Sec. 5.6a p.13"
+    },
+    "D2": {
+     "r": "Yes",
+     "e": "HOSR Eq. (4) was fitted on the 93 FE models (calibrated only on 9 beams from [49], absent from Table 5) and evaluated once on the 43 independent experimental beams in Table 7.",
+     "p": "Sec. 4.2 p.5; Table 5 p.10; Table 7 p.13"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "States stepwise nonlinear polynomial regression up to order 3 with 5 features (18.6 obs/feature) and gives final Eq. (4), but omits search space, selection criterion/objective, and RF/LR tuning details.",
+     "p": "Sec. 4.2 pp.6, 8"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Table 7 reports MAPE (57%) and MAE (194 kN) on the 43 blind-prediction beams, and Sec. 5.6a reports mean actual/predicted (93%), but no scatter metric (SD or CoV of Vexp/Vpred) is reported.",
+     "p": "Sec. 5.6a p.13; Table 7 p.13"
+    },
+    "D5": {
+     "r": "No",
+     "e": "No cross-validation, repeated splits, or confidence/bootstrap intervals are reported for the unseen 43-beam test accuracy.",
+     "p": "Sec. 5.6 p.13; Table 7 p.13"
+    },
+    "D6": {
+     "r": "Yes",
+     "e": "Compares AI Eq. (4) against named editions (Eurocode 2 2015, ACI 440.1R-15, modified ACI 440.1R-15 using ACI 318-19) on the exact same 43 blind-test beams with gamma_c = 1 stated.",
+     "p": "Sec. 5.1-5.6 pp.11-13; Table 7 p.13"
+    },
+    "D7": {
+     "r": "Yes",
+     "e": "Model trained solely on 93 FE beams and externally validated on 43 experimental beams from 5 independent literature sources ([42], [34], [1], [33], [63]), with overlap impossible.",
+     "p": "Sec. 4.2 p.5; Table 5 p.10; Sec. 5.6 p.13"
+    },
+    "D8": {
+     "r": "Yes",
+     "e": "Controls complexity via order-3 polynomial limit (5 features, 18.6 obs/feature) and collinearity removal; reports and discusses train-vs-test gap (MAE 74.864 kN / MAPE 12.3% on train vs 194 kN / 57% on 43 blind tests, noting 23/43 had d < 300 mm).",
+     "p": "Sec. 4.2 pp.6, 8; Table 4 p.9; Sec. 5.6 pp.13; Table 7 p.13"
+    },
+    "E1": {
+     "r": "Yes",
+     "e": "Eq. (4) provides a complete closed-form equation with all coefficients, constant (+115), and units (mm, N/mm2, kN).",
+     "p": "Eq. (4) p.8"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names ReConAn FEA, Julia, NOESYS-AI Regression, DecisionTree.jl, and MILK, but omits software versions and random seeds.",
+     "p": "Sec. 3 p.4; Sec. 4.3 p.10; Refs [50, 54, 55, 59, 60] p.16"
+    },
+    "F1": {
+     "r": "Yes",
+     "e": "Profile sensitivity analysis (Sec. 4.3, Fig. 7) varies each input while holding others at median and discusses mechanical trends for a (arching action), b, d, and f'c.",
+     "p": "Sec. 4.3 pp.9-10; Fig. 7 p.9"
+    },
+    "F2": {
+     "r": "Yes",
+     "e": "Sec. 5.6e explicitly restricts reliable use to geometries within Table 1 ranges (noting extrapolation error for d < 300 mm), and Sec. 4.3/6 discuss dataset size limitations.",
+     "p": "Sec. 4.3 p.10; Sec. 5.6e p.13; Sec. 6 p.14"
+    }
+   },
+   "h": "Does not apply",
+   "hnote": "Training set consists of 93 FE models (parameter grid in Table A1) and test set consists of 43 experimental beams from 5 papers with distinct parameters; no identical-input records span both sets.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Training database is 93 finite-element (NLFEA) models and all specimens are deep beams (a/h = 0.5-2.0 < 2.5)."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Paper explicitly scopes its study to NLFEA modeling of FRP-RC deep beams without stirrups."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Sec. 4.2 says 5 features and 93 training beams, while Eq. (4) has 6 inputs and Sec. 5.6a mentions a 15% internal test split; Table 1 mislabels h (300-1731 mm) as d and cites [54] (DecisionTree.jl) for beams 85-93; Table 2 repeats (Ec/Fc)."
+    },
+    "F-SPIN": {
+     "r": "No",
+     "n": "Presents benchmarking results transparently including 57% blind-prediction MAPE and recommends restricting to Table 1 ranges."
+    },
+    "F-RUN": {
+     "r": "NA",
+     "n": "Final rated model (HOSR Eq. 4) is deterministic stepwise regression."
+    },
+    "F-DUP": {
+     "r": "No",
+     "n": "93 FE models are distinct parameter combinations and 43 experimental beams are from 5 distinct studies."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective presentation of folds or seeds observed."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No specimens or FE runs removed as outliers."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Database was newly generated (84 FE + 9 from [49]) and compiled from 5 experimental studies, not reused from any of the 22 included studies."
+    },
+    "F-BASE": {
+     "r": "Yes",
+     "n": "RF and LR are compared on the 93 FE training set in Table 4 without tuning details or comparable tuning effort, and are omitted from the 43-beam blind test in Table 7."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Model naming matches implementation."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Not a cross-validation-only evaluation."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S022": {
+   "items": {
+    "A1": {
+     "r": "Yes",
+     "e": "Appendix Table A.1 lists all 87 modeling records (70 training + 17 testing) with a References column linking every row block to its exact source paper ([31, 36, 45, 47, 49-65]).",
+     "p": "Table A.1 pp.9-10"
+    },
+    "A2": {
+     "r": "Yes",
+     "e": "States all 4 elements: (i) failed in shear, (ii) simply supported beams and one-way slabs under 1- or 2-point symmetric loading, (iii) a/d between 2.4 and 6.5, (iv) FRP longitudinal bars without stirrups.",
+     "p": "Sec. 5.1 p.5"
+    },
+    "A3": {
+     "r": "Yes",
+     "e": "Table A.1 provides all 6 inputs (bw, d, a/d, f'c, rho, Ef) and measured Vcf for all 87 specimens without request.",
+     "p": "Table A.1 pp.9-10"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Reports 2 elements: averaging outputs of identical-input replicates into single entries, and min-max scaling to [-1, 1] (Eq. 1); omits outlier, missing-value, and concrete-strength basis harmonization.",
+     "p": "Sec. 5.1 p.5; Eq. (1) p.5"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "138 compiled specimens reduced to 87 solely by averaging replicates with identical input values before splitting; no target- or error-based exclusions.",
+     "p": "Sec. 5.1 p.5"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "All 6 inputs (bw mm, d mm, a/d, f'c MPa, rho_f %, Ef GPa) have symbols, units, and min/max/mean/SD in Table 2, but the basis of f'c (cylinder vs cube) is not stated.",
+     "p": "Sec. 5.1 pp.4-5; Table 2 p.5"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 6 inputs (bw, d, a/d, f'c, rho_f, Ef) are geometric or material properties known at design stage.",
+     "p": "Table 2 p.5"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Justifies the 6 chosen inputs based on prior shear research on FRP-RC beams ([35, 45-49]).",
+     "p": "Sec. 5.1 pp.4-5"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Predicted shear quantity is explicitly defined as Vcf (shear capacity of FRP-RC beams without stirrups, kN).",
+     "p": "Table 2 p.5; Table A.1 pp.9-10"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "87 specimens divided randomly (with manual check of parameter spread in training) into 70 training and 17 testing specimens.",
+     "p": "Sec. 5.1 p.5"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Across 18 hyperparameter combinations x 10 runs (180 runs), the best BBP model was selected by minimizing OBJ (Eq. 2), which directly incorporates RMSE_Test, MAE_Test, and R_Test on the 17-specimen test set.",
+     "p": "Sec. 5.2 Eq. (2) p.5; Sec. 5.3 p.6; Sec. 6 p.6"
+    },
+    "D3": {
+     "r": "Yes",
+     "e": "Reports all 4 elements: (i) grid search over 18 combinations x 10 replications, (ii) search space in Table 3, (iii) OBJ (Eq. 2) on 70 train + 17 test, (iv) final settings (pop=500, max tree=9, sub-habitats=4/3) and Table 4 expression.",
+     "p": "Sec. 5.2-5.3 pp.5-6; Table 3 p.6; Table 4 p.6"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Table 5 reports MAE, MAPE, RMSE, R, and OBJ separately for Training (70) and Testing (17), but does not report mean and SD/CoV of Vexp/Vpred.",
+     "p": "Table 5 p.6"
+    },
+    "D5": {
+     "r": "No",
+     "e": "10 replications per combination were run, but only the single best BBP model is reported with no spread across runs or splits.",
+     "p": "Sec. 5.3 p.6; Table 5 p.6"
+    },
+    "D6": {
+     "r": "Yes",
+     "e": "Compares against named code editions (ACI 440.1R-06, CNR-DT 203/2006, ISIS M03-07) on the same 70 train / 17 test specimens (Table 5), explicitly stating all strength reduction factors are set to 1 (p.2).",
+     "p": "Sec. 2 p.2; Table 1 p.2; Table 5 p.6"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Evaluated only on the internal 70/17 split of the 87-specimen database; no external validation.",
+     "p": "Sec. 5.1 p.5; Table 5 p.6"
+    },
+    "D8": {
+     "r": "Yes",
+     "e": "Controls complexity via maximum tree size (5-9), sub-habitat count (3-4), and simplicity criterion; reports and discusses training vs testing MAE/MAPE/RMSE/R (Table 5, Fig. 7).",
+     "p": "Sec. 5.2-5.3 pp.5-6; Table 5 p.6; Fig. 7 p.7"
+    },
+    "E1": {
+     "r": "Yes",
+     "e": "Table 4 provides the complete closed-form BBP expression in LISP format (Sub1 + Sub2 + Sub3) with all constants, plus Eq. (1) and Table 2 min/max normalization constants.",
+     "p": "Eq. (1) p.5; Table 2 p.5; Table 4 p.6"
+    },
+    "E2": {
+     "r": "No",
+     "e": "Neither software/libraries/versions nor random seeds are reported.",
+     "p": "Sec. 5-6 pp.5-8"
+    },
+    "F1": {
+     "r": "Yes",
+     "e": "Parametric study (Sec. 6, Fig. 10) varies all 6 inputs across Table 2 ranges and verifies expected mechanical trends (increases with bw, d, rho_f, f'c, Ef; decreases with a/d).",
+     "p": "Sec. 6 pp.7-8; Fig. 10 p.8"
+    },
+    "F2": {
+     "r": "No",
+     "e": "No explicit range-of-validity limit of use is stated for the model, and model limitations (e.g., small n=87, slab inclusion) are not discussed.",
+     "p": "Sec. 6-7 pp.6-8"
+    }
+   },
+   "h": "Does not apply",
+   "hnote": "Section 5.1 explicitly states that specimens with identical input values were averaged into a single entry prior to the 70/17 train-test split, preventing identical-input overlap.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Includes 10 one-way slabs (bw = 1000 mm) and mentions collecting a/d from 2.4 (Table 2 min is 2.50)."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Paper explicitly notes 77 beams and 10 one-way slabs with a/d 2.4-6.5."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Table 2 copies Ef average (71.78) and SD (53.62) into Vcf; Sec. 6 says best BBP has 4 sub-habitats while Conclusions (p.8) says 3 and Table 4 shows 3 (Sub1+Sub2+Sub3); Sec. 5.1 says a/d >= 2.4 while Table 2 min is 2.50."
+    },
+    "F-SPIN": {
+     "r": "No",
+     "n": "Title and conclusions frame the work modestly as a feasibility study."
+    },
+    "F-RUN": {
+     "r": "No",
+     "n": "10 replications per combination (180 runs total) were performed."
+    },
+    "F-DUP": {
+     "r": "No",
+     "n": "Identical-input replicates from 138 specimens were averaged into 87 unique entries prior to splitting."
+    },
+    "F-SEL": {
+     "r": "Yes",
+     "n": "Only the single best model out of 180 runs (selected via OBJ using the test set) is reported."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No specimens were removed as outliers."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Compiled 138 specimens from 20 primary experimental papers; not reused from any of the 22 included studies."
+    },
+    "F-BASE": {
+     "r": "Yes",
+     "n": "Compared against published ANN [32] and GEP [37] equations applied as published without retraining/tuning on S022's 70/17 split, whereas BBP was tuned on S022's split via OBJ."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "BBP formulation matches its description."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Hold-out 70/17 split used, not CV-only."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S028": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Tables 12 and 13 list only per-study aggregated counts and parameter ranges (468 without stirrups from 73 sources, 227 with stirrups from 45 sources), not specimen-by-specimen records; only the 13 Vc (Table 8) and 19 V (Table 10) test beams are listed individually.",
+     "p": "Table 8 p.16; Table 10 p.18; Tables 12-13 pp.21-24"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "Specifies FRP-RC beams with and without stirrups (AFRP, CFRP, GFRP, BFRP, hybrid), but omits failure-mode restriction, member-type/loading restriction (includes slabs, T-beams, continuous beams), and a/d limits (0.50-16.22).",
+     "p": "pp.5-6; Tables 12-13 pp.21-24"
+    },
+    "A3": {
+     "r": "Partly",
+     "e": "Only the 13 Vc test beams (Table 8) and 19 V test beams (Table 10) have specimen-level data; Tables 12-13 give only summary ranges, and Data Availability says 'on reasonable request'.",
+     "p": "Table 8 p.16; Table 10 p.18; Tables 12-13 pp.21-24; p.25"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Reports boxplot outlier removal (22/468 for Vc, 33/227 for Vf) and explicitly states no scaling/normalization was used (p.9), but omits duplicate checks, missing-value handling, and concrete-strength basis harmonization.",
+     "p": "pp.9-10, 12"
+    },
+    "A5": {
+     "r": "Unclear",
+     "e": "Removed 22 of 468 (Vc) and 33 of 227 (Vf) specimens as boxplot outliers without stating which variables (inputs vs target V) the boxplot rule was applied to.",
+     "p": "pp.10, 12"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "Units are stated for Eqs. (1)-(2), but dv in Eq. (1) is not defined for Eq. (1), D in Eq. (2) is completely undefined in the paper, ranges of a and dv are missing, and concrete strength basis (cylinder vs cube) is not stated.",
+     "p": "pp.6, 11-13"
+    },
+    "B2": {
+     "r": "Unclear",
+     "e": "Eq. (2) for Vf contains an undefined variable D (X = b*s*rho_v*sqrt(fc*D*Ef*rho_f/(Ev*rho_v)*(a/d)^(1/3))*Ev*d/s); without a definition, D cannot be verified as a design-stage input.",
+     "p": "Eq. (2) p.13"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Reviews mechanics and prior literature on parameters governing Vc and Vf (fc, d, a/d, rho_f*Ef, size effect, stirrup properties) and presents Pearson correlation matrix (Fig. 6).",
+     "p": "pp.9-10, 14; Fig. 6 p.14"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Explicitly defines Vc (concrete contribution, kN), Vf (stirrup contribution, kN), and V = Vc + Vf (total shear capacity, kN).",
+     "p": "pp.5, 11-13"
+    },
+    "D1": {
+     "r": "Partly",
+     "e": "States 10-fold CV + 15%/10%/10% test splits for MLPs/Bagging/Boosting on Vc (446) without subset sizes or split method; states 175 train / 19 test for Vf (194) without split method; plus 13 (Table 8) and 19 (Table 10) test beams.",
+     "p": "pp.9, 12, 14-15"
+    },
+    "D2": {
+     "r": "Unclear",
+     "e": "ML tuning/selection details (e.g., MLP architecture, curve-fitting selection data, and whether Table 6/7 metrics are CV or 15%/10%/10% test splits) are not clearly stated; Table 10's 19 test beams come from the same 19 sources as Table 13.",
+     "p": "pp.9-15; Tables 6-7, 10-11"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "States minimum leaf size = 3 and sub-learner count = 30 for Bagging/Boosting and 10-fold CV, but omits search space, tuning method/objective, and all MLP hyperparameters.",
+     "p": "p.9"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Tables 9 and 11 report MV (mean of Vexp/Vpred), RMSE, R, R2, MAE, and Conservative Ratio on the 13 Vc and 19 V test beams, but omit scatter (SD or CoV of Vexp/Vpred).",
+     "p": "Table 9 p.16; Table 11 p.19"
+    },
+    "D5": {
+     "r": "No",
+     "e": "No spread (SD, CoV, range, or CI) across the 10 CV folds or runs is reported.",
+     "p": "pp.9, 13-19"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against named code editions (ACI 440.1R-15, ACI 440.11-22, JSCE 1997, BISE 1999, CAN/CSA-S806-12, CNR-DT203 2007, GB50608 2020, ISIS 2007, AASHTO-LRFD 2018, EPC-208 2019) on the same 13/19 test beams, but safety-factor treatment (gamma=1) is stated only for EPC-208.",
+     "p": "Tables 4-5 pp.11-13; Tables 9, 11 pp.16, 19"
+    },
+    "D7": {
+     "r": "Partly",
+     "e": "Vc Eq. (1) was tested on 13 beams from Nehdi et al. (2007) (Table 8, absent from Table 12) without an explicit overlap check, whereas final total-shear V (Table 10, 19 beams) uses sources already in Table 13 (internal 175/19 split).",
+     "p": "pp.12, 14-15; Tables 8, 10, 12-13"
+    },
+    "D8": {
+     "r": "No",
+     "e": "No overfitting control is reported for MLPs, Bagging, Boosting, or curve-fitting, and no training-vs-test gap for the proposed equations is reported or discussed.",
+     "p": "pp.9-19"
+    },
+    "E1": {
+     "r": "Partly",
+     "e": "Provides closed-form Eqs. (1)-(14), but Eq. (2) (used in Eqs. 3-14) contains an undefined variable D and Eq. (1) uses dv without defining it for Eq. (1).",
+     "p": "Eqs. (1)-(14) pp.11, 13-14"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names MATLAB R2024a (The MathWorks Inc, 2024), but omits toolbox versions and random seeds.",
+     "p": "p.9"
+    },
+    "F1": {
+     "r": "No",
+     "e": "No SHAP, partial dependence, or parametric/sensitivity study of the proposed equations is performed.",
+     "p": "pp.10-20"
+    },
+    "F2": {
+     "r": "Yes",
+     "e": "Conclusions explicitly limit application of the derived equations to the database parameter ranges and discuss limitations (GFRP-dominated data, need for wider FRP types/configurations and SHAP analysis).",
+     "p": "p.20"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "Tables 12 and 13 only provide per-study summary ranges for the 468 and 227 compiled specimens (446 and 175 after outlier removal and splitting), so identical-input overlap between training and test sets cannot be checked.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Includes beams with a/d < 2.5 (down to 0.50 in Table 12, 1.15 in Table 13), one-way slabs (b up to 1854 mm), prestressed-decked bulb T-beams (Grace et al. 2015), continuous beams, geopolymer/ECC/seawater concrete, and rho_f up to 11.46% (>10%, Kurth 2012)."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Paper's own scope is general FRP-RC beams with and without stirrups."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Table 4 has keyboard-mash placeholders ('Vc = sfdsg' for Kara 2011, 'Vc = zdvdfv' for Jumaa & Yousif 2018); Table 12 has corrupted values (a/d = 42,527.00, 37,866.00, 18,994.00, 38,474.00, 38,509.00, 39,268.00; fc = 49,093; V = 44,052.00); p.6 writes 'beam height (b)' instead of (h); Fig. 3 caption says 'without stirrups' for stirrup beams; p.9 states 15%/10%/10% test splits vs 175/19 (~9.8%) on p.12; Eq. (2) has undefined D."
+    },
+    "F-SPIN": {
+     "r": "Yes",
+     "n": "Claims Eq. (1) 'can be reliably used for design purposes' (p.14) without scatter (CoV/SD) or safety calibration, and final V models yield MV = 0.94 (non-conservative on average, only 53% conservative in Table 11)."
+    },
+    "F-RUN": {
+     "r": "No",
+     "n": "10-fold cross-validation was used."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Tables 12-13 include overlapping source reports from the same groups: Matta et al. (2008 & 2013), Bentz et al. (2010) & Massam (2001), Alam et al. (2009) & Alam & Hussein (2013, 2017), Jang et al. (2009) & Kim & Jang (2014), Krall (2014) & Krall & Polak (2019), Gross et al. (2003) & Yost et al. (2001b)."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective fold or seed reporting observed."
+    },
+    "F-OUT": {
+     "r": "Yes",
+     "n": "22 of 468 (Vc) and 33 of 227 (Vf) specimens were deleted as boxplot outliers without clarifying whether target V was used."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Compiled own 468 and 227 databases from primary sources; not stated as reused from any of the 22 included studies."
+    },
+    "F-BASE": {
+     "r": "Yes",
+     "n": "Different test split proportions were used across algorithms (15% for MLPs vs 10% for Bagging and Boosting, p.9) and MLP tuning/architecture are unreported."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Algorithm names match descriptions."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Explicit equations were fitted and evaluated on test sets."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S034": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Section 4.1 cites 34 literature sources ([1, 11-15, 19-21, 28, 34-57]) for the 389 specimens and Appendix gives a GitHub issue URL, but specimens are not linked to sources one-by-one in the paper (only the 11 new tests in Tables 4-5 are).",
+     "p": "Sec. 4.1 p.5; Tables 4-5 pp.3-4; Appendix p.12"
+    },
+    "A2": {
+     "r": "Yes",
+     "e": "States 3 elements: (i) subjected to shear failure, (ii) rectangular concrete beams under symmetric static load, (iv) FRP longitudinal bars without shear reinforcement (including 63 fiber-reinforced specimens).",
+     "p": "Sec. 4.1 p.5"
+    },
+    "A3": {
+     "r": "Partly",
+     "e": "Paper only gives summary statistics (Table 6) for the 389 literature beams and specimen-level data for the 11 new beams (Tables 4-5); the 389-specimen dataset is referenced via an unverified GitHub issue link.",
+     "p": "Tables 4-5 pp.3-4; Table 6 p.8; Appendix p.12"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "States cube-to-axial concrete strength conversion (0.8 * f_cu) and averaging multiple bar diameters (p.5), plus unspecified 'Dataset Reshaping' (Fig. 7); omits duplicate checks, outlier handling, and missing-value handling.",
+     "p": "Sec. 4.1 p.5; Fig. 7 p.8"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "All 389 compiled specimens (291 training + 98 testing) plus all 11 newly tested beams were retained with no exclusions.",
+     "p": "Sec. 4.1 p.5; Fig. 9 p.10"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "Table 6 defines 12 inputs with symbols, units, and min/max/mean/SD/COV and Sec. 4.1 defines fc as axial strength, but Fig. 10 shows 11 features (mismatch), RI appears in Fig. 11 without being in Table 6, and FRP/fiber types are not encoded.",
+     "p": "Sec. 4.1 p.5; Table 6 p.8; Figs. 10-11 pp.10-11"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 12 inputs in Table 6 (b, d, a/d, fc, ag, ffu, rho_f, Ef, vf, lf/df, ffib, Efib) are geometric or material properties known at the design stage.",
+     "p": "Table 6 p.8"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Sec. 4 (pp.4-5) ties inputs to shear transfer mechanisms (arch action, truss action, aggregate interlock, fiber bridging, and dowel action) and prior studies ([30-33]).",
+     "p": "Sec. 4 pp.4-5"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Predicted shear quantity is explicitly defined as VEXP / VPRE (shear capacity, kN) for beams without shear reinforcement.",
+     "p": "Sec. 4.2.1 p.5; Table 6 p.8"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "Database stratified by fiber presence ('With fibers' 63, 'Without fiber' 326) and split 75% training / 25% testing (291 train, 98 test in Fig. 9), plus 11 new experimental beams.",
+     "p": "Sec. 4.2.3 p.8; Fig. 7 p.8; Fig. 9 p.10"
+    },
+    "D2": {
+     "r": "Yes",
+     "e": "Hyperparameters were tuned via Optuna TPE with 10-fold CV strictly on the 75% training set, then evaluated on the held-out 25% testing set (98 specimens) and 11 new experimental beams.",
+     "p": "Sec. 4.2.3 pp.6, 8; Fig. 7 p.8; Fig. 9 p.10"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Reports Optuna TPE with 10-fold CV on training set, RMSE objective, and final hyperparameters (Fig. 9: n_estimator=1342, lr=0.12, num_leaves=105, max_depth=12, min_child_samples=2), but omits the search space.",
+     "p": "Sec. 4.2.3 pp.6, 8; Fig. 9 p.10"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Fig. 9 reports R2 (0.927), RMSE (16.75 kN), MAPE (12.91%), a20 (76.53%), and PI (0.096) on the 98-specimen testing set, but omits mean and SD/CoV of Vexp/Vpred (and gives only a figure for the 11 new beams).",
+     "p": "Fig. 9 p.10"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Only single-split test metrics (98 specimens) are reported; no spread across CV folds, repeated splits, or seeds.",
+     "p": "Fig. 9 p.10"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against 3 published modified equations ([11], [13], [65]) in Table 7 and Fig. 9, but Fig. 9 plots ~389 specimens for those equations rather than the 98-specimen test set, and safety-factor treatment is not stated.",
+     "p": "Table 7 p.9; Fig. 9 p.10"
+    },
+    "D7": {
+     "r": "Yes",
+     "e": "Model trained on 389 literature beams was externally validated on the 11 newly cast and tested BFRP/BFRC deep beams (BC-1 to BF-11) from this study, with overlap impossible.",
+     "p": "Sec. 4.2.3 p.8; Fig. 9 p.10; Fig. 11 p.11"
+    },
+    "D8": {
+     "r": "Yes",
+     "e": "Controls overfitting via L2 regularization and tree-complexity penalties (Eqs. 2-3) and 10-fold CV; reports training vs testing R2/RMSE/MAPE/a20/PI (Fig. 9) and computes/discusses OFA = 0.059 (Sec. 4.3).",
+     "p": "Eqs. (2)-(3) p.5; Sec. 4.3 pp.9-10; Fig. 9 p.10"
+    },
+    "E1": {
+     "r": "No",
+     "e": "No public code or trained LightGBM model is provided (GitHub link is only for the dataset), and LightGBM has no closed-form equation.",
+     "p": "Sec. 4.2.2 p.5; Appendix p.12"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Reports Python 3.11, Optuna 3.6.1, shap module, and Origin, but omits LightGBM version and random seeds.",
+     "p": "Fig. 7 p.8; Sec. 4.4 pp.10, 12"
+    },
+    "F1": {
+     "r": "Yes",
+     "e": "SHAP analysis (Sec. 4.4, Figs. 10-12) examines key variables (a/d, rho_f, fc, vf, lf/df) and compares trends against mechanics (arch-to-truss transition for a/d; positive effect of rho_f and vf; notes uncertain lf/df trend due to sparse data).",
+     "p": "Sec. 4.4 pp.10-12; Figs. 10-12 pp.10-11"
+    },
+    "F2": {
+     "r": "Partly",
+     "e": "Discusses limitations (overestimation of rho_f importance, lack of micro-fiber aspect ratio data, conservative predictions on the 11 beams), but does not state an explicit range of validity as a limit of use.",
+     "p": "Sec. 4.4 p.12; Sec. 5 p.12"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "The 389-specimen literature database is not tabulated at the specimen level in the paper (only Table 6 summary statistics and an unverified GitHub issue link), so identical-input overlap between train and test cannot be checked.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Literature database includes deep beams (a/d down to 1.00), slabs/wide members (b up to 1854 mm), fiber-reinforced concrete (63 specimens), lightweight concrete [42], seawater sea-sand concrete [43], and recycled aggregate concrete [34, 51, 55]."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Paper's own scope covers deep beams and beams without shear reinforcement with and without fibers."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Eqs. (2)-(3) describe XGBoost's loss/regularization while using LightGBM; Table 6 lists 12 features whereas Fig. 10 shows 11 features; abstract/p.1 cites 61.3% capacity and 26.3% deflection increase while p.2 says 26.23% reduction vs Table 5 26.4%."
+    },
+    "F-SPIN": {
+     "r": "No",
+     "n": "Cautiously notes conservative predictions on the 11 new beams and uncertain micro-fiber SHAP trends."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Single 75/25 split and single LightGBM model training run with no random seeds or repeat runs reported."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "34 literature sources include overlapping series from the same groups: Alam & Hussein (2013 [45]) and Alam (2010 [47]), Gross et al. (2003 [49]) and Yost et al. (2001 [50]), and Muhammad & Yousif (2023 [1] & [11])."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective fold or seed reporting observed."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outliers removed."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Compiled own 389-specimen database from 34 sources; not reused from any of the 22 included studies."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "No other ML models were compared (only 3 analytical equations in Table 7)."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "LightGBM formulation matches its name (aside from XGBoost notation typo in Eqs. 2-3)."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "75/25 hold-out split used, not CV-only."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S035": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Section 2 cites 17 source papers ([2, 3, 5, 9, 17-20, 22, 35-42]), but provides no specimen-level list linking specimens to their original reports.",
+     "p": "Sec. 2 pp.4-5"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "States CFRP and GFRP beams without transverse reinforcement and a/d >= 2.5, but omits failure-mode restriction (only shear failures kept) and cites sources with circular sections ([20]) and slabs ([42]).",
+     "p": "Sec. 2 pp.4-5"
+    },
+    "A3": {
+     "r": "No",
+     "e": "No specimen-level data, appendix, supplement, repository, or data availability statement is provided.",
+     "p": "Sec. 2 pp.4-5; p.18"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Reports min-max scaling to [0, 1] using sklearn MinMaxScaler after train-test splitting; omits duplicate checks, outlier handling, missing-value handling, and concrete-strength basis harmonization.",
+     "p": "Sec. 4 p.7"
+    },
+    "A5": {
+     "r": "Unclear",
+     "e": "Total specimen count fluctuates between 119 (46 CFRP + 73 GFRP in Sec. 2 and 6.3) and 121 (48 CFRP + 73 GFRP in Abstract and Sec. 7.3) with no explanation of removals or differences.",
+     "p": "Abstract p.1; Sec. 2 p.4; Sec. 6.3 p.13; Sec. 7.3 p.15"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "Lists 5 DNN inputs (d mm, a/d, f'c MPa, rho_f, Ef/Ec), but omits ranges/distributions, omits units/encoding for rho_f and Ef/Ec, omits concrete-strength basis (cylinder vs cube), and omits beam width b from DNNs while using b in NLR Eqs. (3)-(6).",
+     "p": "Sec. 2 p.4; Sec. 6.1 pp.9-10; Sec. 7 p.14"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 5 DNN inputs (d, a/d, f'c, rho_f, Ef/Ec) and b in NLR are geometric or material properties known at design stage.",
+     "p": "Sec. 2 p.4; Sec. 6.1 pp.9-10"
+    },
+    "B3": {
+     "r": "Partly",
+     "e": "General statement that Vu primarily depends on d, a/d, f'c, rho_f, and Ef/Ec, without justifying omission of beam width b from DNNs.",
+     "p": "Sec. 1 p.2; Sec. 2 p.4"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Predicted shear quantity is defined as Vu (shear capacity, kN) for beams without transverse reinforcement.",
+     "p": "Sec. 2 p.4; Sec. 6.1 p.10"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "Reports ~70/30 random split with exact subset sizes: DNN1 53/20 (73%/27%), DNN2 36/10, DNN3 95/24.",
+     "p": "Sec. 4 p.7; Sec. 6.1-6.3 pp.9-13"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Only two subsets (training and testing) exist in the study, yet Early Stopping monitored 'validation loss' and Figs. 8 and 11 plot both training and testing loss curves over epochs, indicating test data influenced stopping/hyperparameter optimization.",
+     "p": "Sec. 5 p.8; Sec. 6.1 p.10; Figs. 8, 11 pp.12-13"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Reports Keras Tuner randomized search over 2-20 hidden layers and lr in {0.01, 0.001, 0.0001} minimizing MSE, and final architecture (6 hidden layers x 6 neurons, lr=0.01, ReLU/linear, Adam), but omits neuron-count search space and data subset used by Keras Tuner.",
+     "p": "Sec. 5 pp.8-9"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Table 1 reports MSE, MAE, and R2 separately for Training and Testing sets for DNN1-3 and NLR1-3, but omits mean and SD/CoV of Vexp/Vpred.",
+     "p": "Table 1 p.16"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Single train/test split for each model with no spread across folds, splits, or seeds.",
+     "p": "Sec. 6 pp.9-16; Table 1 p.16"
+    },
+    "D6": {
+     "r": "NA",
+     "e": "Design codes (ACI 440.1R-15, CSA S806-12, JSCE 2007) are only mentioned in the Introduction and not evaluated on the dataset.",
+     "p": "Sec. 1 p.2; Table 1 p.16"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Evaluated only on internal train/test splits of the compiled literature dataset.",
+     "p": "Sec. 6 pp.9-16"
+    },
+    "D8": {
+     "r": "Yes",
+     "e": "Uses Early Stopping (patience=100) and modest hyperparameter bounds to control overfitting; reports training vs testing MSE/MAE/R2 in Table 1 and discusses train/test loss curves and absence of overfitting in Sec. 6.",
+     "p": "Sec. 5-6 pp.8, 10-16; Table 1 p.16"
+    },
+    "E1": {
+     "r": "No",
+     "e": "No public code, trained DNN weights/biases, or closed-form equation for the DNN models is provided.",
+     "p": "Sec. 5-6 pp.8-16"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names Python, Jupyter Notebook, pandas, numpy, matplotlib, seaborn, TensorFlow, Keras Tuner, scikit-learn, and Excel Solver, but omits software versions in text and random seeds.",
+     "p": "Sec. 4 p.7; Refs [47-58] p.21"
+    },
+    "F1": {
+     "r": "No",
+     "e": "No sensitivity, SHAP, or parametric analysis is conducted for the DNN models (only brief sign remarks on baseline NLR equations in Sec. 7).",
+     "p": "Sec. 6-7 pp.9-16"
+    },
+    "F2": {
+     "r": "Partly",
+     "e": "Conclusions note that DNNs depend heavily on training data quality/range and may not perform well outside trained data types, but no explicit range of validity is stated.",
+     "p": "Conclusions p.18"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level database table or supplement is provided, so identical-input overlap between training and testing sets cannot be checked.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Cited sources include circular sections (Ali et al. 2017 [20]), lightweight concrete beams (Kim & Jang 2014 [18]), and one-way slabs (Alkhrdaji et al. 2001 [42])."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Stated scope is CFRP/GFRP beams without stirrups and a/d >= 2.5 (though [20] circular sections and [42] slabs are in the cited sources)."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Abstract & Sec. 7.3 state 48 CFRP + 73 GFRP = 121 beams, whereas Sec. 2 & Sec. 6.3 state 46 CFRP + 73 GFRP = 119 beams; Sec. 6.3 p.16 says 'DDN2 model that used experimental data from glass FRP' (contradicting Sec. 6.2 CFRP); p.16 says 'For the training data, DNN2 achieved an MSE of 77.26' (actually testing MSE); DNNs omit beam width b while NLR Eqs. (3)-(6) include b."
+    },
+    "F-SPIN": {
+     "r": "No",
+     "n": "Conclusions acknowledge limitations and need for explainable AI and larger datasets."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Each DNN model was trained in a single run without repeat runs or random seeds reported."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Sources include overlapping test series from the same groups: Alam & Hussein (2012 [17], 2013 [19], 2017 [22]), Alkhrdaji et al. (2001 [42], 2003 [41]), and El-Sayed et al. (2006a [40], 2006b [2])."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective fold or seed reporting observed."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Compiled from 17 primary sources; not stated as reused from any of the 22 included studies."
+    },
+    "F-BASE": {
+     "r": "Yes",
+     "n": "NLR2 split is unstated, NLR3 used 97/24 (121 beams) while DNN3 used 95/24 (119 beams), and NLR uses beam width b which is omitted from DNNs."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "DNN and NLR descriptions match their formulations."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Hold-out split used, not CV-only."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S037": {
+   "items": {
+    "A1": {
+     "r": "Yes",
+     "e": "Appendix A lists all 250 specimens (No. 1-250) with Year^ref superscripts linking every specimen to its source reference [35-69].",
+     "p": "Appendix A, pp. 15-21"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "States FRP-RC slender beams without stirrups (ii, iv) but does not state shear failure mode (i) or a numerical a/d limit (iii) as selection criteria for the 250-specimen database.",
+     "p": "Abstract p. 2; Database pp. 5-6"
+    },
+    "A3": {
+     "r": "Yes",
+     "e": "Appendix A tabulates all 7 inputs (b, d, a/d, f'c, rho_f, Ef, Ec) and Vexp for all 250 specimens without request.",
+     "p": "Appendix A, pp. 15-21"
+    },
+    "A4": {
+     "r": "No",
+     "e": "No duplicate check, replicate merging, outlier handling, missing-value handling, scaling, or cube-to-cylinder conversion is reported.",
+     "p": "Database & GEP sections, pp. 6-7"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "No specimen removals are mentioned and all 250 compiled specimens in Appendix A are used (200 training + 50 testing).",
+     "p": "p. 7; Appendix A pp. 15-21"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "All 7 inputs are named with ranges in Table 1 and cylinder basis in Nomenclature, but Table 1 swaps a (mm) and d (mm) headers, Nomenclature gives Ef in MPa vs GPa in Table 1/Appendix A, and Ec is corrupted up to 144 GPa.",
+     "p": "Table 1 p. 3; Nomenclature p. 12; Appendix A"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 7 inputs (b, a, d, f'c, rho, Ef, Ec) are geometric and material properties known at the design stage.",
+     "p": "p. 7; Table 1 p. 3"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Input selection is tied to parameters used in design codes [2,3] and prior shear studies.",
+     "p": "Introduction pp. 2-3; Database p. 6"
+    },
+    "C1": {
+     "r": "Partly",
+     "e": "Concrete shear capacity Vc of stirrup-free FRP-RC beams is defined, but Nomenclature lists Vc in N while Table 1, Eq. 3, and Appendix A use kN.",
+     "p": "Table 1 p. 3; Eq. 3 p. 8; Nomenclature p. 12"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "250 specimens were randomly divided into 200 training (80%) and 50 testing (20%) samples.",
+     "p": "p. 7"
+    },
+    "D2": {
+     "r": "Unclear",
+     "e": "Reports 'a number of different runs were performed' to parameterize GEP, without stating whether selection among runs used only the 200 training samples or also the 50 testing samples.",
+     "p": "p. 7"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Table 3 lists final GEP settings and Eq. 3 gives the final expression with MSE fitness, but tuning method and search space are not reported.",
+     "p": "p. 7, Table 3; Eq. 3 p. 8"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Table 4 reports separate testing (n=50) R=0.956, MAE=20.661, RMSE=27.455, Average ratio=0.996, and <10% error share=24%, but omits any scatter metric (SDv or CoV of Vexp/Vpred) despite defining SDv in Eq. 9.",
+     "p": "p. 8, Table 4; Eq. 9 p. 10"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Only a single 200/50 split and single selected model are reported; no spread across runs, splits, or folds.",
+     "p": "p. 7; Table 4 p. 8"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Names 8 codes/models with editions/citations (Table 2) and compares on the same 50 testing specimens (Table 4), but does not state treatment of safety/resistance factors.",
+     "p": "p. 5, Table 2; p. 8, Table 4"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Evaluated only on an internal 200/50 random split of the 250-specimen database.",
+     "p": "p. 7"
+    },
+    "D8": {
+     "r": "Partly",
+     "e": "GEP complexity limits are specified (Table 3: 2 genes, head size 8) and both training and testing metrics are reported (Table 4), but the training-testing gap is not discussed.",
+     "p": "p. 7, Table 3; p. 8, Table 4; p. 11"
+    },
+    "E1": {
+     "r": "Partly",
+     "e": "Eq. 3 gives a closed-form equation with coefficients, but evaluating Eq. 3 on Appendix A yields MAE=679.4 (predictions ~10x Vexp) vs 22.236 in Table 4, indicating a missing/misprinted constant or unit factor.",
+     "p": "p. 8, Eq. 3"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names GeneXproTools Version 4.0, but does not report random seeds.",
+     "p": "p. 7; Ref [78] p. 14"
+    },
+    "F1": {
+     "r": "No",
+     "e": "Fig. 6(b) shows only linear correlation coefficients of inputs with the response; no parametric or sensitivity trends are compared against mechanics.",
+     "p": "p. 8, Fig. 6(b); p. 11"
+    },
+    "F2": {
+     "r": "Partly",
+     "e": "Explicitly states Eq. 3 is only applicable within Table 1 variable ranges, but does not discuss model limitations affecting generalization.",
+     "p": "p. 8; p. 12"
+    }
+   },
+   "h": "Applies, >25% of records",
+   "hnote": "Random 200/50 split without grouping; 105 of 250 records (42.0%, 38 groups) have identical 7-input vectors (112/250, 44.8% on 6 inputs) in Appendix A.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Appendix A includes specimen 235 with a/d = 2.20 (< 2.5) and 10 wide slabs (b = 1000 mm, Nos. 26-33 and 192-193)."
+    },
+    "F-SCOPE-OWN": {
+     "r": "Yes",
+     "n": "Title and text specify slender beams, yet Appendix A includes specimen 235 (a/d = 2.20 < 2.5) and 10 one-way slabs (b = 1000 mm)."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Abstract states 481 samples vs 250 in text/Appendix A; Table 1 swaps a and d headers; Appendix A corrupts Ec with Ef values up to 144 GPa; Nomenclature uses N/MPa vs kN/GPa; Eq. 3 gives MAE=679.4 vs 22.236; p. 7 writes 'mean absolute error (MSE)'."
+    },
+    "F-SPIN": {
+     "r": "Yes",
+     "n": "Claims Eq. 3 'could be a dependable formulation for FRP-RC slender beam design' (p. 12) without safety calibration, scatter of Vexp/Vpred, or reproducible Eq. 3."
+    },
+    "F-RUN": {
+     "r": "No",
+     "n": "Multiple GEP runs were performed (p. 7)."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "105/250 specimens share identical 7-input vectors, including overlapping reports (e.g., Nos. 194-223 repeat Nos. 69-98 from Yost/Gross with doubled Vexp)."
+    },
+    "F-SEL": {
+     "r": "Yes",
+     "n": "Reports 'a number of different runs were performed' (p. 7) and presents only the single selected equation without a stated selection rule."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Compiled from primary experimental references [35-69], not another included study."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "Compared only against design codes and published equations, not other retrained ML models."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Model is GEP as named."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Single 200/50 split used, not CV-only."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S041": {
+   "items": {
+    "A1": {
+     "r": "No",
+     "e": "States 386 samples from 63 (or 60) studies without listing the source studies or providing a specimen-level table.",
+     "p": "p. 2; p. 13"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "States shear failure mode (i) and FRP bars without transverse reinforcement (iv), but does not restrict member type/loading (ii) or a/d (iii).",
+     "p": "p. 2; Table 1 p. 4"
+    },
+    "A3": {
+     "r": "No",
+     "e": "No specimen-level table, supplement, or repository; only categorical counts in Table 1.",
+     "p": "p. 2; Table 1 p. 4"
+    },
+    "A4": {
+     "r": "Yes",
+     "e": "Reports averaging 115 repeated tests of identical specimens (i), min-max normalization Eq. 3 (iv), cube-to-cylinder conversion factor 0.8, and self-weight shear adjustment (v).",
+     "p": "p. 2-3; Eq. 3 p. 7"
+    },
+    "A5": {
+     "r": "No",
+     "e": "54 specimens were removed partly because 'the output values for some of these data were inflated' without an input-only criterion.",
+     "p": "p. 2"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "7 inputs (b, d, a/d, f'c, rho_f, Ef, ag) are used with cylinder strength basis stated, but continuous min/max ranges and units for Ef and rho_f are omitted, and p. 6 omits ag.",
+     "p": "p. 3; Table 1 p. 4; p. 6; Table 5 p. 6"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 7 inputs (b, d, a/d, f'c, rho_f, Ef, ag) are geometric and material parameters known at the design stage.",
+     "p": "p. 6; Table 1 p. 4"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Section 2.2 justifies the chosen inputs through shear transfer mechanisms, codes, and prior literature.",
+     "p": "p. 3"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Concrete shear capacity of FRP-RC members without stirrups (including self-weight) is defined in kN.",
+     "p": "p. 3; Table 6 p. 7"
+    },
+    "D1": {
+     "r": "Partly",
+     "e": "Section 2.5 and Table 1 describe a 70/30 split (270/116), whereas Section 3 and Table 5 state LOOCV on all 386 samples for GRNN and 10-fold CV for MPNN/SVM.",
+     "p": "p. 4, Table 1; p. 5; p. 6, Table 5; p. 7"
+    },
+    "D2": {
+     "r": "No",
+     "e": "For GRNN (final model), the 7 smoothing parameters (sigma) were tuned using LOOCV on all 386 specimens and the same LOOCV score is reported without nested CV or an independent hold-out test set.",
+     "p": "p. 6, Table 5; p. 7"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Table 5 reports GRNN search space (sigma=0.0001:10), LOOCV validation, and all 7 final sigma values, but does not state the tuning/optimization method used for GRNN.",
+     "p": "p. 6, Table 5"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Table 6 reports LOOCV MAE, MAPE, RMSE, SI, R, CE, WI, RMSPE on all 386 samples, but does not report numerical mean and SD/CoV of Vexp/Vpred (only DR histogram bins in Fig. 6).",
+     "p": "p. 7, Table 6; p. 8, Fig. 6"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Only aggregate metrics across all 386 LOOCV predictions are reported; no fold/split/seed spread.",
+     "p": "p. 7, Table 6"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "7 codes are named with editions (Table 9) and compared on the same 386 specimens (though GRNN uses non-nested LOOCV), but treatment of safety/resistance factors is not stated.",
+     "p": "p. 11; p. 13, Table 9"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Evaluated only via internal LOOCV / 10-fold CV on the 386-specimen database.",
+     "p": "pp. 7, 11"
+    },
+    "D8": {
+     "r": "No",
+     "e": "No explicit overfitting control for GRNN and no training-vs-test accuracy comparison or discussion are reported.",
+     "p": "p. 7, Table 6"
+    },
+    "E1": {
+     "r": "No",
+     "e": "No public code, no closed-form equation, and GRNN cannot be evaluated without the 386 training vectors.",
+     "p": "p. 5; p. 6, Table 5"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "States MATLAB codes were written, without MATLAB version or random seeds.",
+     "p": "p. 7"
+    },
+    "F1": {
+     "r": "No",
+     "e": "Section 5 performs only input-permutation/elimination importance analysis (Table 8, Fig. 11), not directional trend comparisons against mechanics.",
+     "p": "pp. 10-12"
+    },
+    "F2": {
+     "r": "No",
+     "e": "Neither an explicit range of validity as a limit of use nor a discussion of model limitations is provided.",
+     "p": "pp. 11, 14"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level database is provided; p. 2 states 115 repeated tests of identical specimens were averaged into 386 samples, which cannot be verified without the specimen list.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Table 1 explicitly includes 229 slabs (59.3%), 74 deep beams (19.2%), and 128 specimens with a/d <= 2.5 (33.2%)."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Paper targets 'FRP-reinforced members without shear reinforcement' rather than slender beams only."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Abstract/Highlights cite 555 specimens while text/tables use 386; p. 2 says 63 studies vs 60 on p. 13; Table 1 ag counts sum to 156 (53.8%); p. 5 states 70/30 split vs 10-fold CV and LOOCV on p. 7; p. 6 omits ag from input list; equates CE=0.987 with '98.7% accuracy'."
+    },
+    "F-SPIN": {
+     "r": "Yes",
+     "n": "Claims GRNN achieved '98.7% accuracy' (conflating CE=0.987 with % accuracy) and is 'the most reliable model' despite non-nested LOOCV-only evaluation."
+    },
+    "F-RUN": {
+     "r": "No",
+     "n": "GRNN is deterministic given sigma, and MPNN/SVM used 10-fold CV."
+    },
+    "F-DUP": {
+     "r": "No",
+     "n": "p. 2 states 115 repeated tests of identical specimens were averaged; no specimen list to check further."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective fold or seed presentation noted."
+    },
+    "F-OUT": {
+     "r": "Yes",
+     "n": "p. 2 states 54 specimens were removed partly because 'the output values for some of these data were inflated'."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Compiled by the authors; earlier El Zareef (2021, 2023) papers are not in the 22-study list."
+    },
+    "F-BASE": {
+     "r": "Yes",
+     "n": "MPNN and SVM were evaluated using 10-fold CV with grid search, whereas GRNN used LOOCV (Table 5, p. 7)."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "GRNN, MPNN, and SVM-RBF match their stated formulations."
+    },
+    "F-REFIT": {
+     "r": "Yes",
+     "n": "Only LOOCV (GRNN) and 10-fold CV (MPNN, SVM) were used; no final refitted model is reported."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S047": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Cites 14 source papers in Section 3, but specimens are not linked to their sources one by one.",
+     "p": "p. 4"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "States shear failure mode (i), concrete beams (without loading restriction), and longitudinal FRP without stirrups (iv), with no a/d limit (iii).",
+     "p": "p. 4"
+    },
+    "A3": {
+     "r": "No",
+     "e": "No specimen-level table, appendix, supplement, or availability statement; only summary statistics in Tables 1-3.",
+     "p": "p. 4, Table 1; p. 6, Tables 2-3"
+    },
+    "A4": {
+     "r": "No",
+     "e": "No duplicate check, outlier handling, missing-value handling, scaling, or concrete strength conversion is reported.",
+     "p": "pp. 4-5"
+    },
+    "A5": {
+     "r": "Unclear",
+     "e": "The number of specimens compiled and the sizes of training and validation sets are never stated anywhere in the paper.",
+     "p": "pp. 4-6"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "All 4 inputs (b, d, fc', EfAf) are defined with symbols, units, and ranges (Table 1), but the basis of concrete strength (cylinder vs cube) is not stated.",
+     "p": "p. 4, Table 1"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 4 inputs (b, d, fc', EfAf) are geometric and material properties known at the design stage.",
+     "p": "p. 4"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Justifies the 4 inputs based on design code parameters (Eqs. 1-17) and reporting availability in source studies.",
+     "p": "p. 4"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Measured shear strength V of FRP-reinforced concrete beams without stirrups is defined in kN.",
+     "p": "p. 4, Table 1; p. 6, Eq. 25"
+    },
+    "D1": {
+     "r": "No",
+     "e": "States data were split into training and validation sets within range, but omits the partitioning method, proportions, and subset sizes.",
+     "p": "p. 5; p. 6, Tables 2-3"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Both training and validation sets were used in a trial-and-error process to test candidate forms and select the best model (Eq. 25), with no separate unseen test set.",
+     "p": "p. 5"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Describes MOGA-EPR trial-and-error selection using 6 metrics and gives final Eq. 25, but omits the search space (exponent range, max terms) and MOGA settings.",
+     "p": "pp. 4-6"
+    },
+    "D4": {
+     "r": "Yes",
+     "e": "Reports MAE=10.4, RMSE=14.1, mu=0.98, sigma=0.25, R2=0.94, and a20-index=0.60 separately for the validation set.",
+     "p": "Abstract p. 1; p. 6, Fig. 2; p. 8"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Reports only a single split and single selected model without spread across splits, folds, or seeds.",
+     "p": "pp. 6, 8"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Names 4 design codes with editions (Section 2), but evaluates codes on overall metrics (Fig. 4) rather than the validation subset and omits treatment of safety/resistance factors.",
+     "p": "pp. 2-3; p. 7, Fig. 4; p. 8"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Evaluated only on the internal training and validation subsets.",
+     "p": "p. 5"
+    },
+    "D8": {
+     "r": "Partly",
+     "e": "MOGA-EPR controls complexity via multi-objective optimization (p. 4) and reports training and validation metrics (p. 8), but does not discuss the training-validation gap.",
+     "p": "pp. 4, 6, 8"
+    },
+    "E1": {
+     "r": "Yes",
+     "e": "Eq. 25 is a complete closed-form equation with all coefficients (-3117.7, 0.3228, -9e-10, 1e-9, 3.55), matching Figs. 6-9 (38.32 kN on Table 4 beam).",
+     "p": "p. 6, Eq. 25"
+    },
+    "E2": {
+     "r": "No",
+     "e": "Neither software/library names/versions nor random seeds are reported.",
+     "p": "pp. 4-6"
+    },
+    "F1": {
+     "r": "Yes",
+     "e": "Section 8 (Figs. 6-9) examines parametric trends for rho_l, Ef, fc', and d on a Table 4 beam and compares them with mechanics (axial stiffness, HSC plateau, size effect) and 4 codes.",
+     "p": "pp. 9-10, Figs. 6-9"
+    },
+    "F2": {
+     "r": "Yes",
+     "e": "Explicitly restricts recommended design use to Table 1 variable ranges and discusses extrapolation as a major limitation of soft computing.",
+     "p": "p. 10; p. 11"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level database or sample count is provided in the paper, so duplicate/replicate overlap between training and validation sets cannot be checked.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Source list includes Abdul-Salam et al. (2016) (one-way slabs, b up to 883 mm in Table 1) and Kim & Jang (2014) (lightweight concrete beams)."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Paper scope states concrete beams with longitudinal FRP bars and without stirrups, without slenderness or normal-weight restrictions."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Sample sizes n omitted everywhere; Eq. 20 labeled MSE instead of RMSE; CAN/CSA S6-10 labeled S6-09 in Figs. 6-9; Table 3 swaps EA and fc' columns; Table 4 lists fyf which is unused."
+    },
+    "F-SPIN": {
+     "r": "Yes",
+     "n": "Claims Eq. 25 'can be used in future with confidence in optimized designs' without safety calibration and despite model selection on the validation set."
+    },
+    "F-RUN": {
+     "r": "No",
+     "n": "Multiple trial-and-error runs were performed (p. 5)."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Source list on p. 4 includes overlapping series from the same group (Alam & Hussein 2011, 2012, 2013, 2017; El-Sayed et al. 2006; Matta et al. 2013)."
+    },
+    "F-SEL": {
+     "r": "Yes",
+     "n": "Selected the best equation via trial-and-error on both training and validation sets without a formal selection rule or multi-run distribution."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Collected from primary experimental studies listed on p. 4."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "Compared only against 4 design codes, not other ML models."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "MOGA-EPR matches its stated formulation."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Hold-out split used, not CV-only."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S050": {
+   "items": {
+    "A1": {
+     "r": "No",
+     "e": "States 96 laboratory samples were collected without citing any source papers or providing a specimen-level list.",
+     "p": "p. 7"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "States 5 criteria (no stirrups/prestressing, a/d > 2.5, fc' >= 22 MPa, monotonic point loading) covering (ii)-(iv), but omits failure mode (only shear failures kept, i).",
+     "p": "p. 7"
+    },
+    "A3": {
+     "r": "No",
+     "e": "No specimen-level table or supplement; Data availability states 'The authors do not have permission to share data.'",
+     "p": "p. 7; p. 13"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Reports linear input scaling (Eq. 34), but no duplicate check, outlier handling, missing-value handling, or concrete strength conversion.",
+     "p": "p. 8, Eq. 34"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "No removals are mentioned and all 96 compiled samples are used (67 training + 29 testing).",
+     "p": "p. 7"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "Defines 6 inputs with ranges in Table 3, but text on p. 8 states Ef in MPa while Table 3 uses GPa, rho_f lacks units, and cylinder vs cube basis for fc' is not stated.",
+     "p": "p. 6, Table 3; pp. 7-8"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 6 inputs (bw, d, a/d, fc', rho_f, Ef) are geometric and material parameters known at the design stage.",
+     "p": "pp. 7-8"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Justifies the 6 inputs as governing shear parameters established in prior studies and code relationships.",
+     "p": "p. 7"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Shear capacity Vf of FRP-RC beams without stirrups is defined in kN.",
+     "p": "p. 6, Table 3; p. 7"
+    },
+    "D1": {
+     "r": "Partly",
+     "e": "Reports 67 training (70%) and 29 testing samples, but does not state the partitioning method (e.g., random vs stratified).",
+     "p": "p. 7; p. 12"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Both training error and prediction (test) error were used as objective functions in the GA optimization, and Table 4 reports metrics on all 96 samples pooled (training + test).",
+     "p": "p. 7; p. 9; p. 12, Table 4"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Reports 2 hidden layers, population=100, generations=300, training/prediction error objectives, and final polynomial Eqs. 35-36, but omits search space and CRFOA tuning details for the shear model.",
+     "p": "pp. 7-8"
+    },
+    "D4": {
+     "r": "No",
+     "e": "Table 4 and Conclusion report R=0.98, RMSE=9.6, MAPE=12.7 only on all 96 collected samples combined, not separately on unseen test data.",
+     "p": "p. 9; p. 12, Table 4; p. 13"
+    },
+    "D5": {
+     "r": "No",
+     "e": "No spread across folds, splits, or seeds is reported for the shear capacity model (40 runs in Sec. 1.1.4 were only for benchmark functions).",
+     "p": "pp. 5, 7-12"
+    },
+    "D6": {
+     "r": "No",
+     "e": "Compares against 5 codes on all 96 pooled samples rather than unseen test data, omits code editions in Section 2/Table 4, and does not state treatment of safety/resistance factors.",
+     "p": "pp. 6-7, 9; p. 12, Table 4"
+    },
+    "D7": {
+     "r": "No",
+     "e": "No external validation; only internal 67/29 split evaluated on all 96 samples.",
+     "p": "pp. 7, 9"
+    },
+    "D8": {
+     "r": "No",
+     "e": "No complexity/regularization control is applied for the final model (70% split alone does not count), and training vs test accuracy are never reported separately.",
+     "p": "p. 12, Table 4"
+    },
+    "E1": {
+     "r": "Yes",
+     "e": "Eqs. 34-36 provide a complete closed-form polynomial equation with all scaling constants and coefficients (yields 49.62 kN vs 48.25 kN mean on Table 3 means with Ef in GPa).",
+     "p": "p. 8, Eqs. 34-36"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names Matlab 2016 in Section 1.1.8 (for benchmark tests), without random seeds.",
+     "p": "p. 6"
+    },
+    "F1": {
+     "r": "No",
+     "e": "Section 6 (Fig. 6) only computes RMSE impact when replacing inputs with their means; no directional trend comparison against mechanics.",
+     "p": "p. 11; p. 12, Fig. 6"
+    },
+    "F2": {
+     "r": "No",
+     "e": "Neither an explicit range of validity as a limit of use nor a discussion of model limitations is provided.",
+     "p": "pp. 12-13"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level database is provided in the paper, so duplicate/replicate overlap between training and testing sets cannot be checked.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "No",
+     "n": "Section 3 and Table 3 restrict to non-prestressed beams without stirrups, a/d > 2.5 (min 2.53), fc' >= 22 MPa, bw 89-457 mm; no evidence of ineligible records."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Table 3 ranges match the paper's stated eligibility criteria in Section 3."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Titled ELM-CRFOA but Section 4 describes a 2-hidden-layer GA-GMDH polynomial network; p. 8 says Ef in MPa vs GPa in Table 3; Table 3 lists Ef Sd=0.629 for 32-145 GPa; 'values of X and X', 'equation 23', repeated Eq. 30-31, 'dwd', 'JSCB', 'MAP' typos."
+    },
+    "F-SPIN": {
+     "r": "Yes",
+     "n": "Claims model 'can be used in the pre-design of concrete beams... with an acceptable degree of reliability' (p. 13) despite no unseen test metrics, no Vexp/Vpred scatter, and no safety calibration."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Stochastic GA/CRFOA optimization for the shear model appears run once without repeats or seeds reported (40 runs in Sec. 1.1.4 were benchmark functions only)."
+    },
+    "F-DUP": {
+     "r": "No",
+     "n": "Not checkable without specimen list or source citations."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective fold or seed presentation reported."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "No source study reuse stated or identifiable."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "No other ML models compared on the beam shear dataset."
+    },
+    "F-FORM": {
+     "r": "Yes",
+     "n": "Named ELM-CRFOA, yet Section 4 (pp. 7-8) describes a 2-hidden-layer polynomial neural network (GMDH-type) optimized by a genetic algorithm, not an Extreme Learning Machine."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Hold-out split used, not CV-only."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S051": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Table 1 lists 54 source papers with specimen counts (with/without stirrups), but individual specimens are not linked to sources one by one.",
+     "p": "p. 2, Table 1"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "Section 2 describes scope as FRPRC beams with and without stirrups and names FRP bar types (AFRP, BFRP, CFRP, GFRP, VFRP), but states no failure-mode restriction (shear-only) or numerical a/d eligibility limit.",
+     "p": "p. 3, Sec. 2"
+    },
+    "A3": {
+     "r": "Partly",
+     "e": "Availability of data and material states 'Data will be made available upon reasonable request'; no specimen-level table or repository is provided.",
+     "p": "p. 13, Availability of data and material"
+    },
+    "A4": {
+     "r": "No",
+     "e": "No preprocessing steps (duplicate/replicate check, outlier handling, missing values, scaling, or concrete strength/unit harmonization) are reported; only a correlation matrix (Fig. 3) is shown.",
+     "p": "p. 3, Sec. 2, Fig. 3"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "453 specimens compiled (319 without + 134 with stirrups, Table 1) and all 453 used in modeling (317 training + 136 testing, Sec. 2); no removals mentioned.",
+     "p": "p. 2-3, Table 1, Sec. 2"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "All 8 inputs (X1-X8) are defined with symbols, units, and min/max/mean/Std/quartiles in Table 2, but the basis of concrete compressive strength X4 (cylinder vs. cube) is not stated.",
+     "p": "p. 3, Table 2"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 8 inputs (bw, d, a/d, fc, longitudinal and shear FRP ratios and elastic moduli) are geometry, material, reinforcement, and loading parameters known at the design stage.",
+     "p": "p. 3, Table 2"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Section 2 justifies retaining all 8 inputs via multicollinearity analysis (max |rs| = 0.66 < 0.7, Fig. 3, citing Tabachnick et al. [102]), alongside shear-transfer mechanics in Sec. 1 and 4.4.",
+     "p": "p. 3, Sec. 2, Fig. 3"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Predicted output is defined as total shear strength of FRP-reinforced concrete beams (SS/Vu) in kN (combining concrete, stirrup, and longitudinal FRP contributions per Sec. 4.4).",
+     "p": "p. 3, Table 2; p. 11, Sec. 4.4"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "Randomly split 70% training (317 samples) and 30% testing (136 samples), with 10-fold CV applied on the 317-sample training set.",
+     "p": "p. 3, Sec. 2; p. 6, Sec. 3.2"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Five candidate XGBoost configurations (XGB-01 to XGB-05) from 10-fold CV were evaluated on the testing set, and XGB-01 was chosen over the highest-CV model (XGB-05) based on testing set performance (Sec. 4.1, Tables 4-5).",
+     "p": "p. 8-9, Sec. 4.1, Tables 4-5"
+    },
+    "D3": {
+     "r": "Yes",
+     "e": "Reports 10-fold CV + trial-and-error tuning on training data, search space and fixed defaults (Table 3), R2 and RMSE objectives, and final XGB-01 hyperparameters (nestimators=50, eta=0.5, max_depth=3, mcw=1; Table 4).",
+     "p": "p. 7-8, Sec. 4.1, Tables 3-4"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Table 5 reports RMSE, MAE, R2, and MAPE separately for 10-fold CV, training (317), and testing (136) subsets, but does not report bias/scatter of Vexp/Vpred (mean and CoV/SD).",
+     "p": "p. 9, Table 5"
+    },
+    "D5": {
+     "r": "Partly",
+     "e": "Single 70/30 split on testing set with no spread across splits/seeds, and only the mean 10-fold CV score is reported in Table 5 without fold-to-fold SD or range.",
+     "p": "p. 8-9, Sec. 4.1, Table 5"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against Ebid and Deifalla [53] Eq. (4) on all 453 specimens (including training data) rather than the 136 unseen test specimens; no design codes evaluated.",
+     "p": "p. 9, Sec. 4.2"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Evaluated only via internal 70/30 split and 10-fold CV of the 453-specimen database; no external validation.",
+     "p": "p. 3, Sec. 2; p. 6, Sec. 3.2"
+    },
+    "D8": {
+     "r": "Yes",
+     "e": "Overfitting controlled via XGB regularization (Eq. 5), max_depth=3, and 10-fold CV; train vs. test metrics are reported (Table 5) and the larger test error distribution (including 1 sample at ~5.7) is discussed in Sec. 4.1-4.2.",
+     "p": "p. 5, Eq. 5; p. 8-9, Sec. 4.1-4.2, Table 5"
+    },
+    "E1": {
+     "r": "No",
+     "e": "No public code, trained XGBoost model file, or tree structures are provided ('Data will be made available upon reasonable request').",
+     "p": "p. 13, Availability of data and material"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names 'Python's XGB package' (Sec. 4.1) without Python or xgboost versions and without reporting random seeds.",
+     "p": "p. 7, Sec. 4.1"
+    },
+    "F1": {
+     "r": "Yes",
+     "e": "Section 4.4 uses Tree SHAP and 2D dependence plots to compare model behavior for stirrup ratio X7, a/d (X3), and bw/d (X1, X2) against shear mechanics and design standards [26, 112, 116, 117].",
+     "p": "p. 10-12, Sec. 4.4, Figs. 13-14"
+    },
+    "F2": {
+     "r": "Partly",
+     "e": "Section 5 discusses limitations (less effective on sparse/unstructured data or datasets with outliers, need to extend dataset), but Table 2 only gives descriptive statistics without an explicit range of validity as a limit of use.",
+     "p": "p. 3, Table 2; p. 12, Sec. 5"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level table or appendix is provided in the paper (data available only on request, p. 13), so identical-input duplicates/replicates across train and test cannot be checked.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Table 2 includes a/d down to 1.0 (<2.5, deep beams such as [83, 88, 91]), one-way slabs ([64, 65, 71, 72, 74, 87]), and lightweight concrete ([80, 89])."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Paper's own scope is general FRP-RC beams with and without stirrups without stating a/d >= 2.5 or concrete-type exclusions."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Sec. 4.2 text (p. 9) states Training RMSE = 6.530 kN (copying Training MAE) whereas Table 5 gives 9.955, and states Training R2 = 0.994 vs. 0.995 in Table 5; Eq. (5) is numbered twice (p. 5 and p. 6)."
+    },
+    "F-SPIN": {
+     "r": "Yes",
+     "n": "Abstract and Sec. 5 claim 'reliable and accurate' predictions favoring real-world engineering applications without Vexp/Vpred statistics, safety calibration, or validity limits."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Single random 70/30 split and single training/CV run without repeats or random seeds reported."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Table 1 lists Alkhrdaji et al. CCC2001 twice as [67] (3 without stirrups) and [100] (4 with stirrups), plus overlapping series from the same groups ([56, 59, 99], [68, 69], [66, 70], [77, 90], [82, 89])."
+    },
+    "F-SEL": {
+     "r": "Yes",
+     "n": "Top 5 models from 10-fold CV were evaluated on the testing set and XGB-01 was selected over XGB-05 based on testing set performance (Sec. 4.1, p. 8)."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier or high-error specimen removal reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Compiled its own 453-specimen database from 54 sources (Table 1), not taken/extended from another included study."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "No other ML algorithm families were trained/compared in this study."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Standard XGBoost (gbtree) is used as named."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "A 70/30 train/test split was used (not CV-only evaluation)."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S056": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Section 2 cites 16 source papers [2, 6, 10, 28-40] for the 110 specimens, but does not link individual specimens to sources one by one.",
+     "p": "p. 2, Sec. 2"
+    },
+    "A2": {
+     "r": "No",
+     "e": "Section 2 only states '110 experimental data of FRP reinforced RC beams were collected' with no stated failure-mode, member/loading, numerical a/d, or reinforcement/concrete selection criteria.",
+     "p": "p. 2-3, Sec. 2, Table 1"
+    },
+    "A3": {
+     "r": "No",
+     "e": "No specimen-level data, supplement, repository, or data availability statement is provided; only summary statistics (Table 1) and scatter plots (Fig. 1) are given.",
+     "p": "p. 2-3, Sec. 2, Table 1"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Only scaling/normalization to [-1, 1] is reported (Eq. 1, Table 2); duplicate checks, outlier handling, missing values, and unit/concrete-strength harmonization are not reported.",
+     "p": "p. 2-4, Sec. 2-3, Eq. 1, Table 2"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "110 specimens compiled (Sec. 2) and all 110 used in modeling (70 train + 20 val + 20 test = 110; Eq. 1 i=1,...,110); no removals mentioned.",
+     "p": "p. 2-3, Sec. 2-3"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "All 6 inputs are listed with symbols, units, and ranges (Tables 1-2), but concrete strength basis (cylinder vs. cube) is unstated and rho_f notation/units conflict (Table 1 'rho_f x 10^-2' = 0.0025-0.0302 vs. Table 2 'rho_FRP' = 0.25-3.02%).",
+     "p": "p. 2-4, Notation, Tables 1-2"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 6 inputs (fc, rho_f, E_FRP, a/d, bw, d) are geometry, material, reinforcement, and loading parameters known at the design stage.",
+     "p": "p. 2-3, Sec. 2, Table 1"
+    },
+    "B3": {
+     "r": "No",
+     "e": "Section 2 lists the 6 input parameters without giving a rationale tied to their selection or describing a selection procedure.",
+     "p": "p. 2, Sec. 2"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Notation defines Vcf as 'nominal shear strength provided by concrete' and Table 1 / Eq. (7) give units in kN.",
+     "p": "p. 2-4, Notation, Table 1, Eq. 7"
+    },
+    "D1": {
+     "r": "Partly",
+     "e": "Subset sizes are stated (70 train, 20 validation, 20 test out of 110), but the partitioning method (e.g., random vs. stratified) is not stated.",
+     "p": "p. 2, Sec. 2"
+    },
+    "D2": {
+     "r": "Unclear",
+     "e": "Early stopping used the 20-beam validation set (epoch 27, Fig. 3) and test metrics are reported separately (Table 3), but it is not stated how the 2-layer (1-1) 'optimal structure' or split were selected.",
+     "p": "p. 3-5, Sec. 3, Fig. 3, Table 3"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Reports only the final 2-hidden-layer (1-1 node, log-sigmoid) architecture, weights/biases (Eqs. 2-6), and early stopping at epoch 27 (Fig. 3), without search space, tuning method, or selection data/objective.",
+     "p": "p. 3-4, Sec. 3, Fig. 3, Eqs. 2-6"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Table 3 reports R2, MSE, RMSE, and MAE separately for Train (70), Val (20), Test (20), and All (110), but does not report mean and CoV/SD of Vexp/Vpred.",
+     "p": "p. 5, Table 3"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Single 70/20/20 split and single ANN run reported without spread across folds, splits, or seeds.",
+     "p": "p. 2-5, Sec. 2-4, Table 3"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Named codes/equations (Michaluk 1998, BISE 1999, Deitz 1999, ACI 440.1R-15, Tureyen & Frosch 2003, ISIS-M03-01/07, El-Sayed 2006/2011) are evaluated on the same 20-beam test set (Table 3), but safety/resistance factor treatment is not consistently stated.",
+     "p": "p. 5-6, Sec. 4.1, Table 3"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Evaluated only on an internal 20-beam test split of the 110-specimen database; no external validation.",
+     "p": "p. 2, Sec. 2; p. 5, Table 3"
+    },
+    "D8": {
+     "r": "Partly",
+     "e": "Early stopping on validation set (Fig. 3) and compact 1-1 architecture control overfitting, and train/test metrics are reported (Table 3), but the train-test gap (e.g., Test RMSE 33.11 vs. Train 12.21) is not discussed.",
+     "p": "p. 3-5, Sec. 3-4.2, Fig. 3, Table 3"
+    },
+    "E1": {
+     "r": "Yes",
+     "e": "Complete closed-form ANN equation is given with all normalization constants (Table 2), input/layer weights and biases (Eqs. 2, 4, 6), log-sigmoid activations (Eqs. 3, 5), and output denormalization (Eq. 7).",
+     "p": "p. 3-4, Sec. 3, Eqs. 2-7, Table 2"
+    },
+    "E2": {
+     "r": "No",
+     "e": "Neither software/library names and versions nor random seeds are reported.",
+     "p": "p. 3-4, Sec. 3"
+    },
+    "F1": {
+     "r": "No",
+     "e": "Section 5 computes only Milne's weight-based relative importance percentages (Fig. 8); no directional trend or comparison against mechanics or codes is performed.",
+     "p": "p. 7, Sec. 5, Fig. 8"
+    },
+    "F2": {
+     "r": "No",
+     "e": "Neither an explicit range of validity as a limit of use (only descriptive Table 1) nor model limitations are discussed.",
+     "p": "p. 3, Table 1; p. 7, Sec. 6"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level table or appendix is provided in the paper (only summary statistics in Table 1 and scatter plots in Fig. 1), so identical-input records across train/val/test cannot be checked directly.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Table 1 includes a/d down to 1.82 (<2.5) and d up to 970 mm, and Sec. 2 cites one-way slabs ([32] Michaluk 1998, [33] Deitz 1999, [34] Alkhrdaji 2001) and wide beams ([39] Lubell 2004)."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Paper's own scope is general 'FRP reinforced RC beams' without stating a/d >= 2.5 or excluding slabs."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Table 3 All-data MSE=129 (RMSE=11.36) is mathematically inconsistent with weighted Train (70*149), Val (20*76), Test (20*1097) average MSE=308.1; Table 1 labels rho_f x 10^-2 as 0.0025-0.0302 vs. Table 2 0.25-3.02%; Table 1 Ef min=13,000 MPa (inherited typo); Table 3 says ISIS-M03-01 vs. Ref [53] ISIS-M03-07."
+    },
+    "F-SPIN": {
+     "r": "Yes",
+     "n": "Abstract and Sec. 6 claim 'high accuracy presented better results than the other relationships' without Vexp/Vpred statistics, validity limits, or safety calibration, despite Test RMSE=33.11 kN."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Single ANN training run (67 epochs, Fig. 3) with no repeats and no random seeds reported."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Database of 110 specimens matches S063 (Lee & Lee 2014), citing Gross [6] and Yost et al. [35] and replicate-heavy series [35, 36]."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No evidence of selective fold/seed reporting."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "All 110 compiled specimens retained."
+    },
+    "F-LIN": {
+     "r": "Yes",
+     "n": "Database of 110 specimens has identical min/max/SD to S063 (Lee & Lee 2014, Table 3), including S063's exact 13,000 MPa typo on Mizukawa [30]/[38] and a/d=1.82, d=970 mm."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "No other ML models were trained or compared."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Standard feedforward ANN with log-sigmoid activation used as named."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Train/validation/test split used (not CV-only)."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S060": {
+   "items": {
+    "A1": {
+     "r": "Yes",
+     "e": "Appendix (pp. 11-15) lists all 198 specimens individually with their Reference numbers [2, 22, 56, 59, 60, 65-91].",
+     "p": "pp. 11-15, Appendix"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "Section 3.1 specifies 'concrete beams reinforced with FRP bars and without stirrups' (member type and reinforcement scope), but states no shear-failure-only restriction or numerical a/d limit.",
+     "p": "p. 4, Sec. 3.1"
+    },
+    "A3": {
+     "r": "Yes",
+     "e": "Appendix (pp. 11-15) provides all 6 input variables and measured Vcf for all 198 specimens.",
+     "p": "pp. 11-15, Appendix"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Only min-max normalization to [-1, 1] (Eq. 1, Sec. 3.2) is reported; duplicate checks, outlier handling, missing values, and unit/concrete-strength harmonization are not reported.",
+     "p": "p. 5, Sec. 3.2, Eq. 1"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "198 test results compiled (Sec. 3.1) and all 198 listed in Appendix and used in modeling; no removals mentioned.",
+     "p": "p. 4, Sec. 3.1; pp. 11-15, Appendix"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "All 6 inputs are defined with symbols, units, and min/max/avg/SD/CoV in Table 2, but concrete strength basis (cylinder vs. cube) is unstated and Table 2 mixes GPa/MPa for Ef (Avg=58300 under Ef/GPa while Min=23.20, Max=192.00).",
+     "p": "p. 4, Sec. 3.1, Table 2"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 6 inputs (f'c, rho_f, Ef, a/d, bw, d) are geometry, material, reinforcement, and loading parameters known at the design stage.",
+     "p": "p. 4, Sec. 3.1, Table 2"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Section 3.1 justifies the 6 inputs as the effective parameters governing shear strength of FRP-RC beams based on prior studies [22, 25, 56-61].",
+     "p": "p. 4, Sec. 3.1"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Predicted quantity Vcf is defined as the concrete contribution to shear strength of FRP-reinforced concrete beams without stirrups, in kN.",
+     "p": "p. 2, Table 1; p. 4, Sec. 3.1, Table 2"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "Randomly divided into 70% training, 15% evaluation, and 15% testing (Sec. 3.2, p. 5; though later text and Table 4 present 70% train / remaining test).",
+     "p": "p. 5, Sec. 3.2, Table 3"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Out of 351 trained ANNs, the top 5 were selected by least MSE on the test data (Sec. 4, p. 6), and Table 6 reports Vcexp/Vcpredict across all 198 specimens including training data.",
+     "p": "p. 6-8, Sec. 4, Tables 4 & 6"
+    },
+    "D3": {
+     "r": "Yes",
+     "e": "Reports exhaustive grid over 351 architectures (1-3 hidden layers, 6-13 neurons), LM+ICA ensemble parameters (Table 3), test-MSE selection objective (Sec. 4), and full weights/biases for ANN-3L (4-2-7) (pp. 7-8).",
+     "p": "p. 4-8, Sec. 3.2-4, Tables 3-4"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Table 4 reports normalized MSE, R, ME, MAE, and RMSE separately for Train and Test, but Table 6 reports mean, SD, and CoV of Vcexp/Vcpredict only for the entire 198-specimen database.",
+     "p": "p. 7-8, Tables 4 & 6"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Single random split and single run of ANN-3L (4-2-7) reported without spread across folds, splits, or seeds.",
+     "p": "p. 5-7, Sec. 3.2-4, Table 4"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against 6 named codes (with editions) and 3 literature equations with phi=1 stated (p. 6), but Table 6 evaluates all models on the full 198-specimen dataset (including training data) rather than unseen test data alone.",
+     "p": "p. 2, Table 1; p. 6-8, Sec. 4, Table 6"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Evaluated only on internal splits of the 198-specimen database; no external validation.",
+     "p": "p. 5, Sec. 3.2"
+    },
+    "D8": {
+     "r": "No",
+     "e": "No valid overfitting control (such as regularization, dropout, or early stopping on a validation set) is used for the final model (complexity selected on test MSE), and the train-test gap in Table 4 is not discussed.",
+     "p": "p. 5-7, Sec. 3.2-4, Table 4"
+    },
+    "E1": {
+     "r": "Yes",
+     "e": "Complete closed-form equations (Eqs. 2-6), Table 2 min/max scaling constants, and all weight matrices theta(1)-(4) and biases b1-b4 for ANN-3L (4-2-7) are provided and reproduce Appendix Vcpredict within rounding (<=0.28 kN).",
+     "p": "p. 4, Table 2; p. 7-8, Eqs. 2-6"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names MATLAB R2016a (Sec. 3.2, p. 5; Ref [53] lists 2018), but does not report random seeds.",
+     "p": "p. 5, Sec. 3.2"
+    },
+    "F1": {
+     "r": "No",
+     "e": "Figure 4 plots residual ratios Vcexp/Vcpredict against the 6 inputs to check error sensitivity, rather than examining predicted shear-strength trends against mechanics or design codes.",
+     "p": "p. 7, 9-10, Sec. 4, Fig. 4"
+    },
+    "F2": {
+     "r": "Yes",
+     "e": "States explicit validity bounds where Vcexp/Vcpredict stays within 0.95-1.05 (a/d < 5.5, 27 < f'c < 52 MPa, Ef < 113,000 MPa) and discusses sparse-data limitations in those ranges (Sec. 4, p. 7; Sec. 5, p. 11).",
+     "p": "p. 7, Sec. 4; p. 11, Sec. 5"
+    }
+   },
+   "h": "Applies, ≤25% of records",
+   "hnote": "Appendix lists 198 records; Python check found 6 exact identical-input pairs (rows 18-23 from [69] Yost 2001 and rows 61-66 from [75] Gross 2003), i.e., 12/198 records (6.1%) in identical-input groups, split randomly without grouping (plus additional near-duplicate beams across [22]/[73], [67]/[90], [83]/[88], [84]/[91]).",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Appendix contains 24 deep beams with a/d < 2.5 (down to 1.00, e.g. [71, 82, 85, 86, 89]) and one-way slabs ([58, 59, 60, 70])."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Paper's own scope is 'concrete beams reinforced with FRP bars and without stirrups' without an a/d >= 2.5 restriction."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Table 2 lists Avg=58300 under Ef/GPa while Min=23.20 and Max=192.00; Sec. 3.2 states 70/15/15 split then 'remaining data' for test; Table 5 reports ANN-3L (4-2-7) Ensemble MSE=0.0012 vs. Train 0.0010/Test 0.0015 in Table 4; Ref [53] says MATLAB 2018 vs. text R2016a; duplicate rows 114/172 and 14-15/189-190 have differing Vcf or rho_f."
+    },
+    "F-SPIN": {
+     "r": "Yes",
+     "n": "Claims 'superior accuracy' over specifications based on full-database (198-beam) statistics including training data, without external validation or safety calibration."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Single random split and single run of the selected ANN-3L (4-2-7) with no repeats or random seeds reported."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Extensive cross-publication duplication in Appendix: rows 18-23 [69] = rows 61-66 [75]; rows 36-37 [22] = rows 51-52 [73]; rows 9-15 [67] = rows 185-190 [90]; rows 103-124 [83] = rows 163-180 [88]; rows 129-134 [84] = rows 193-198 [91]."
+    },
+    "F-SEL": {
+     "r": "Yes",
+     "n": "Top 5 of 351 ANNs were selected based on lowest MSE on the test data (Sec. 4, p. 6)."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier or high-error specimen removal reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Compiled its own 198-specimen database from 33 sources (not taken/extended from another included study)."
+    },
+    "F-BASE": {
+     "r": "No",
+     "n": "LM, ICA, and LM+ICA ensemble were compared across the same 5 ANN architectures on the same data split (Table 5)."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Feedforward ANN trained with LM+ICA is used as named."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Train/test split used (not CV-only)."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S063": {
+   "items": {
+    "A1": {
+     "r": "Yes",
+     "e": "Table 3 (pp. 6-7) lists all 110 specimens individually with their Reference numbers [2, 4, 6, 7, 9, 14, 23, 31-41].",
+     "p": "pp. 6-7, Table 3"
+    },
+    "A2": {
+     "r": "Yes",
+     "e": "States slender FRP-RC flexural members without stirrups (ii, iv), a/d >= 2.5 excluding beam 29 with a/d=1.82 (iii), and excludes premature anchorage failures (beams 28, 101; i) and d=970 mm gap (beam 32).",
+     "p": "p. 1, Sec. 1; p. 5, Sec. 3.3"
+    },
+    "A3": {
+     "r": "Yes",
+     "e": "Table 3 (pp. 6-7) provides all inputs and measured Vcf for all 110 specimens and explicitly marks the 4 excluded specimens.",
+     "p": "p. 6-7, Table 3"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Only min-max standardization to [0.05, 0.95] (Eq. 12, Sec. 3.1) is reported; duplicate/replicate checks, outlier handling, missing values, and concrete-strength harmonization are not reported.",
+     "p": "p. 3, Sec. 3.1, Eq. 12"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "4 of 110 specimens were excluded for stated, target-independent reasons: premature anchorage failure (28, 101), a/d=1.82 < 2.5 (29), and d=970 mm size gap (32).",
+     "p": "p. 5, Sec. 3.3; pp. 6-7, Table 3"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "All 6 inputs are defined with symbols, units, and ranges (Tables 3-4), but the basis of concrete compressive strength f'c (cylinder vs. cube) is not stated.",
+     "p": "p. 2, 4, 6-7, Tables 3-4"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 6 inputs (f'c, rho_f, Ef, a/d, bw, d) are geometry, material, reinforcement, and loading parameters known at the design stage.",
+     "p": "p. 4, Sec. 3.2; p. 7, Table 4"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Section 3.2 justifies the 6 inputs (and Ef*rho_f and bw proportionality) based on shear-resistance mechanisms and prior experimental findings [2, 5-9].",
+     "p": "p. 4-5, Sec. 3.2"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Predicted quantity Vcf is explicitly defined as the concrete shear strength of slender FRP-reinforced concrete flexural members without stirrups, in N (Tables 3-4) / kN (plots).",
+     "p": "p. 2, Sec. 1; pp. 6-7, Tables 3-4"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "106 modeled specimens randomly grouped into 77 training (~73%) and 29 testing (~27%) data.",
+     "p": "p. 5, Sec. 3.3; p. 7, Table 4"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Testing set error was monitored for early stopping during training (Sec. 3.3) and used in the minimum sum of training+testing RMSE criterion to select the best of 288 networks (Sec. 3.4).",
+     "p": "p. 5, Sec. 3.3-3.4"
+    },
+    "D3": {
+     "r": "Yes",
+     "e": "Reports grid search over 288 networks (1-2 hidden layers, 4/6/8 nodes, alpha=0.1-0.4, mu=0.1-0.2, max 3000 epochs), min(train+test RMSE) objective, and final AV641.41 settings (Table 2).",
+     "p": "p. 5, Sec. 3.2, 3.4, Table 2"
+    },
+    "D4": {
+     "r": "Yes",
+     "e": "Table 1 and Table 2 report mean, SD, COV of Vexp/Vpred plus RMSE and R2 separately for the 29 testing data (in parentheses) and for the 106 total data (and 77 training data in Sec. 3.4).",
+     "p": "p. 3, Table 1; p. 5, Sec. 3.4, Table 2"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Single random 77/29 split and single run of AV641.41 without spread across folds, splits, or seeds.",
+     "p": "p. 5, Sec. 3.3-3.4"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against 11 named codes/equations with editions (Sec. 2.1, Table 1), but evaluates codes on all 106 specimens (including training data) rather than the 29 unseen test specimens, and phi_c is not stated for all codes.",
+     "p": "p. 2-3, Sec. 2.1, Table 1"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Evaluated only on internal 77/29 split of the 106-specimen database (beam 32 was only checked with Eq. 19 in Sec. 6.2, not AV641.41).",
+     "p": "p. 5, Sec. 3.3; p. 12, Sec. 6.2"
+    },
+    "D8": {
+     "r": "Yes",
+     "e": "Overfitting controlled via early stopping (Sec. 3.3-3.4); train vs. test metrics are reported (Sec. 3.4, Table 2) and Sec. 4.1 explicitly notes and discusses the lower accuracy on the 29 testing data vs. all 106 data.",
+     "p": "p. 5, Sec. 3.3-3.4; p. 9, Sec. 4.1"
+    },
+    "E1": {
+     "r": "No",
+     "e": "Neither code, trained model file, nor weights/biases are provided for the primary AV641.41 ANN model (Sec. 6 notes the source file would be needed to apply the ANN).",
+     "p": "p. 10-11, Sec. 6"
+    },
+    "E2": {
+     "r": "No",
+     "e": "Neither software/library names and versions nor random seeds are reported.",
+     "p": "p. 3-5, Sec. 3"
+    },
+    "F1": {
+     "r": "Yes",
+     "e": "Section 5 performs parametric studies of AV641.41 across f'c, Ef*rho_f, a/d, bw, and d, comparing trends against mechanics and Eqs. (3), (6), (10), (11).",
+     "p": "p. 9-10, Sec. 5, Fig. 5"
+    },
+    "F2": {
+     "r": "Partly",
+     "e": "Discusses limitations (scarcity of data for f'c, a/d, and large d > 300 mm size effect; Sec. 5, 6.2, 7), but states no explicit range of validity as a limit of use beyond Table 4 descriptive statistics.",
+     "p": "p. 7, Table 4; p. 10-13, Sec. 5-7"
+    }
+   },
+   "h": "Applies, >25% of records",
+   "hnote": "Table 3 contains 106 modeled records; Python check found 54 of 106 records (50.9%) belong to 20 exact identical-input replicate groups (rows 33-44 [35], 45-56 [36], 57-68 [23], 75-92 [4]), split randomly 77/29 without grouping.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Table 3 includes one-way slabs ([6] Deitz 1999, [7] Michaluk 1998, [31] El-Sayed 2005) and wide beams (bw=1000 mm, [34] Lubell 2004)."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "Paper's own scope is slender FRP-RC flexural members (beams and slabs) without stirrups and a/d >= 2.5 (min modeled a/d = 2.53)."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Table 3 row 103 has Ef='130,00' (missing zero vs. Ef*rho_f=1690 and Table 4 Ef min=32,000); AV641.41 test COV is 0.15 in Table 1 vs. 0.14 in Table 2; Table 1/2 headers say Vpcf,s/Vtcf,s while formula defines mu=Vtcf/Vpcf."
+    },
+    "F-SPIN": {
+     "r": "No",
+     "n": "Conclusions are measured and explicitly highlight data scarcity and size-effect limitations."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Single random 77/29 split and single training run per architecture without repeats or random seeds reported."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "54 of 106 modeled records are replicate specimens in 20 identical-input groups ([4, 23, 35, 36]), plus potential overlap between Yost et al. [4] and Gross et al. [23]."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective fold/seed reporting (architecture selection used train+test RMSE, captured under D2)."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "The 4 exclusions (anchorage failure, a/d<2.5, d=970 mm gap) are stated eligibility/scope exclusions, not outlier/high-error removals."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "S063 compiled its own 110-specimen database from 18 primary sources."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "Only ANN architectures were compared (no other ML algorithm families)."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Standard backpropagation ANN is used as named."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Single train/test split used (not CV-only)."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S071": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Sec. 2.1 states 453 experimental results from 54 studies summarized in Le et al. (2022) [40], without a specimen-level list in the paper or an explicit statement of unchanged reuse/itemized changes.",
+     "p": "Sec. 2.1, p. 15"
+    },
+    "A2": {
+     "r": "No",
+     "e": "No eligibility criteria are stated beyond 'FRP-RC beams' (319 without stirrups, 134 with stirrups); Table 1 only gives descriptive min-max ranges (e.g. a/d 1.00-12.5).",
+     "p": "Sec. 2.1, pp. 15-16"
+    },
+    "A3": {
+     "r": "No",
+     "e": "No specimen-level data table, appendix, repository link, or data availability statement is provided; only summary statistics (Table 1) and histograms (Fig. 1).",
+     "p": "Table 1, p. 16; Fig. 1, p. 17"
+    },
+    "A4": {
+     "r": "No",
+     "e": "None of the five preprocessing elements (duplicate check, outlier handling, missing values, scaling, or concrete strength/unit harmonization) are reported; only a Pearson correlation matrix (Fig. 2) is shown.",
+     "p": "Sec. 2.1, p. 18"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "453 experimental results were compiled (319 without stirrups + 134 with stirrups) and no removals are mentioned.",
+     "p": "Sec. 2.1, p. 15"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "All 8 inputs (X1-X8) have symbols and ranges in Table 1, but X2 (effective depth) is mislabeled in unit 'm' instead of 'mm', X6 and X8 share identical labels ('elastic modulus of FRP reinforcement') without distinguishing longitudinal vs. stirrup, and the basis of concrete strength (cylinder vs. cube) is not stated.",
+     "p": "Table 1, p. 16; Sec. 2.1, p. 15"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All 8 inputs (b, d, a/d, fc', longitudinal FRP ratio and modulus, stirrup FRP ratio and modulus) are geometric and material properties known at the design stage.",
+     "p": "Sec. 2.1, p. 15; Table 1, p. 16"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Sec. 2.1 justifies concrete compressive strength (consistency with ACI 440.1R-15) and a/d (arch vs. beam shear mechanism), and uses Pearson correlation screening (max |rs| = 0.66 < 0.75) to retain all 8 inputs.",
+     "p": "Sec. 2.1, pp. 17-18"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Table 1 defines the output Vu as the shear strength of FRP-RC beams in kN (total capacity, with stirrup inputs set to 0 for beams without stirrups).",
+     "p": "Sec. 2.1, p. 15; Table 1, p. 16"
+    },
+    "D1": {
+     "r": "Partly",
+     "e": "States 5-fold cross-validation for hyperparameter tuning and 200 Monte Carlo train/test splits for evaluation, but never states the train/test split ratio or subset sizes.",
+     "p": "Sec. 3.1, p. 20; Sec. 3.2, p. 21"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Hyperparameters (CAT_01) were fixed in one 5-fold CV search (Table 3) and then evaluated across 200 Monte Carlo re-splits of the same 453-beam database without re-tuning (leakage under Rule D2b).",
+     "p": "Sec. 3.1, p. 20; Sec. 3.2, p. 21"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Reports tuning methods (Grid Search 2160 combos, Random Search 1200 iters), search space (Table 2), Python defaults for other parameters, and final CAT_01 values (Table 3), but does not specify whether 5-fold CV R2 was computed on the training set only or the whole database.",
+     "p": "Sec. 3.1, pp. 20-21; Tables 2-3"
+    },
+    "D4": {
+     "r": "Partly",
+     "e": "Reports R2 (0.953), RMSE (21.908 kN), and MAE (13.719 kN) separately for the testing set of a typical simulation, but does not report bias and scatter (mean and COV/SD of Vexp/Vpred).",
+     "p": "Sec. 3.2, pp. 21-22; Fig. 4"
+    },
+    "D5": {
+     "r": "Partly",
+     "e": "Runs 200 Monte Carlo splits and plots normalized convergence bands of the running mean in Fig. 3 (+/-0.2% for test R2, +/-0.8% for test RMSE), but does not report the numerical SD, COV, or range of test accuracy across splits.",
+     "p": "Sec. 3.2, pp. 21-22; Fig. 3"
+    },
+    "D6": {
+     "r": "NA",
+     "e": "No design codes or published models are evaluated on the database for comparison (only cited in Introduction and listed as future work in Sec. 4).",
+     "p": "Sec. 1, p. 15; Sec. 4, p. 24"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Only internal 5-fold CV and 200 Monte Carlo splits of the 453-beam database are performed.",
+     "p": "Sec. 3.1-3.2, pp. 20-21"
+    },
+    "D8": {
+     "r": "Partly",
+     "e": "CatBoost L2 regularization and depth limit (max_depth=3) are used and identical metrics (R2, RMSE, MAE) are reported for train and test, but the train-test gap (R2 0.998 vs 0.953, RMSE 5.647 vs 21.908) is only described numerically on p. 23 without interpreting overfitting.",
+     "p": "Sec. 2.2.1, p. 19; Sec. 3.2, pp. 22-23"
+    },
+    "E1": {
+     "r": "No",
+     "e": "No public code, trained CatBoost model, closed-form equation, or tree structures are provided.",
+     "p": "Whole paper"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names Python, CatBoost, and scikit-learn, but provides no software/library versions and no random seeds.",
+     "p": "Sec. 2.2.1, p. 19; Sec. 3.1, p. 20"
+    },
+    "F1": {
+     "r": "Partly",
+     "e": "SHAP analysis (Sec. 3.3, Fig. 6) examines feature importance and explicitly states directional trends only for effective depth d (and width b), without comparing at least two key mechanics variables against mechanics or codes.",
+     "p": "Sec. 3.3, pp. 23-24; Fig. 6"
+    },
+    "F2": {
+     "r": "Yes",
+     "e": "Explicitly states the model is only suitable for beams within the training input ranges and discusses limitations (varying test conditions across source studies, SHAP relativity, need for broader FRP types/shapes/environments).",
+     "p": "Sec. 3.2, p. 23; Sec. 4, p. 24"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level table or accessible supplement is provided in the paper (only summary statistics in Table 1), so identical-input groups across training and test splits cannot be checked.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Table 1 shows a/d min = 1.00 (deep beams < 2.5) and longitudinal FRP ratio X5 max = 17.1% (> 10%, implausible)."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "The paper's own stated scope is general 'FRP-RC beams' without restricting a/d >= 2.5."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Table 1 mislabels effective depth X2 unit as 'm' (values 73-1111); X6 and X8 have identical labels without distinguishing longitudinal vs. stirrup; Abstract/Intro claim 'combining with numerical simulations' whereas Sec. 2.1 uses 453 experimental results and Sec. 3.2 uses Monte Carlo ML splits."
+    },
+    "F-SPIN": {
+     "r": "No",
+     "n": "Wording is measured; explicitly warns against extrapolation outside training ranges and recommends future comparisons."
+    },
+    "F-RUN": {
+     "r": "No",
+     "n": "Uses 5-fold CV tuning and 200 Monte Carlo simulation splits rather than a single stochastic run."
+    },
+    "F-DUP": {
+     "r": "No",
+     "n": "No specimen-level or 54-source reference list is provided in the paper to inspect overlapping source reports."
+    },
+    "F-SEL": {
+     "r": "Yes",
+     "n": "Sec. 3.2 (p. 21) presents only one 'typical' simulation out of 200 Monte Carlo runs in Figs. 4-5 and reports its R2/RMSE/MAE in the Abstract without stating a selection rule or reporting the 200-run mean/SD."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal or specimen reassignment is reported."
+    },
+    "F-LIN": {
+     "r": "Yes",
+     "n": "Sec. 2.1 (p. 15) states the 453 results from 54 studies were summarized in Le et al. (2022) [40], which is S051 in the 22-study list."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "No other ML algorithm family is compared in the study."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "CatBoost is used as named."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "200 Monte Carlo train/test splits were used for evaluation, not CV alone."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list describes the same CatBoost model on the same data."
+    }
+   },
+   "minutes": ""
+  },
+  "S073": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Sec. 2 cites 21 source papers for 128 beams without stirrups and 9 source papers for 69 beams with stirrups, but provides no specimen-level table linking individual beams to their source reports.",
+     "p": "Sec. 2, p. 1007"
+    },
+    "A2": {
+     "r": "Yes",
+     "e": "States (i) failure mode ('failed in shear mode'), (ii) member type and loading ('rectangular beams or one-way slabs; all were simply supported and were tested either in three-point or four-point bending'), and (iv) reinforcement scope (FRP longitudinal bars, with/without FRP stirrups).",
+     "p": "Sec. 2, p. 1007"
+    },
+    "A3": {
+     "r": "No",
+     "e": "No specimen-level data table, appendix, repository, or availability statement is provided (only Table 1 summary stats and two numerical examples).",
+     "p": "Table 1, p. 1008; App. A-B, pp. 1018-1020"
+    },
+    "A4": {
+     "r": "Partly",
+     "e": "Reports min-max normalization of inputs into [0, 1] (Sec. 3.1, Eqs. 5-6), but does not report duplicate checks, outlier handling, missing values, or concrete strength/unit harmonization.",
+     "p": "Sec. 3.1, p. 1007; Sec. 3.2, p. 1008"
+    },
+    "A5": {
+     "r": "Yes",
+     "e": "197 beams (128 without stirrups + 69 with stirrups) were compiled and all 197 were used in modeling (Table 7); no removals are mentioned.",
+     "p": "Sec. 2, p. 1007; Table 7, p. 1012"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "All 6 (without stirrups) and 8 (with stirrups) inputs are defined with symbols, units, and min/max/mean/COV in Table 1, but the basis of concrete compressive strength f'c (cylinder vs. cube) is not stated.",
+     "p": "Table 1, p. 1008"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All inputs (f'c, b, d, a/d, rho_f, Ef, rho_w, Ew) are geometric and material properties known at the design stage.",
+     "p": "Table 1, p. 1008"
+    },
+    "B3": {
+     "r": "Partly",
+     "e": "Sec. 4.1 gives a general statement that the inputs 'are all independent variables which are believed to have an influencing effect on the shear strength' without a specific mechanics/code rationale or selection procedure per input.",
+     "p": "Sec. 4.1, p. 1010"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Table 1 defines output V as shear strength of FRP-RC beam in kN, and Sec. 4.2 clarifies that the model with stirrups predicts total shear strength directly (not superposition).",
+     "p": "Table 1, p. 1008; Sec. 4.2, p. 1011"
+    },
+    "D1": {
+     "r": "Partly",
+     "e": "States split ratios (60% train / 40% test for 128 beams without stirrups; 70% train / 30% test for 69 beams with stirrups), but does not state the partitioning method (e.g., random vs. stratified).",
+     "p": "Sec. 4.1-4.2, p. 1011"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Sec. 3.4 explicitly states cluster radius r was tuned by trial-and-error 'so as to minimize the output errors with respect to not only training dataset but also testing dataset' (Tables 2 & 4).",
+     "p": "Sec. 3.4, p. 1009; Tables 2 & 4"
+    },
+    "D3": {
+     "r": "Yes",
+     "e": "Reports tuning method (trial-and-error for r, linear least-squares for ai), search space (6 values of r in Tables 2 & 4), objective/data (Vexp/Vpred COV and MAPE on train and test sets), and final values (r=0.468 with 11 clusters in Table 3; r=0.887 with 10 clusters in Table 5).",
+     "p": "Sec. 3.3-3.4, p. 1009; Tables 2-5"
+    },
+    "D4": {
+     "r": "Yes",
+     "e": "Tables 2 and 4 report Mean and COV of Vexp/Vpred and MAPE separately for the testing dataset, training dataset, and whole database.",
+     "p": "Tables 2 & 4, pp. 1009-1010"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Single train/test split per model with no repeated splits, cross-validation folds, or confidence intervals for accuracy.",
+     "p": "Sec. 4.1-4.2, p. 1011"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against ACI 440-06 and CSA S806-02 with all safety/reduction factors set to 1.0 (p. 1012), but evaluates them on the whole database (128 and 69 beams, including training data) rather than the unseen testing set.",
+     "p": "Sec. 5.1, p. 1012; Table 7"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Only internal 60/40 and 70/30 splits of the 128-beam and 69-beam databases are evaluated.",
+     "p": "Sec. 4.1-4.2, p. 1011"
+    },
+    "D8": {
+     "r": "Yes",
+     "e": "Controls overfitting by selecting larger r (fewer rules: 11 and 10 instead of 12-27), and reports and discusses the train-test COV gap (36.1% vs. 37.6% for 11 rules vs. 35.9% vs. 43.6% for 12 rules; 21.1% vs. 27.1% for stirrups).",
+     "p": "Sec. 3.4, p. 1009; Sec. 4.1-4.2, p. 1011"
+    },
+    "E1": {
+     "r": "Yes",
+     "e": "Appendices A and B and Tables 3 and 5 provide complete closed-form FIS equations (all cluster centers, normalization denominators, r, and consequent parameters ai); numerical examples verified in Python (79.71 kN and 82.43/82.46 kN).",
+     "p": "Tables 3 & 5; App. A-B, pp. 1018-1020"
+    },
+    "E2": {
+     "r": "No",
+     "e": "No software, library versions, or random seeds (for data splitting) are reported.",
+     "p": "Whole paper"
+    },
+    "F1": {
+     "r": "Yes",
+     "e": "Sec. 5.5 conducts a parametric sensitivity study on two stirrup variables (rho_w in Fig. 11 and Ew in Fig. 12, plus 3D interaction in Fig. 13) and compares their trends with ACI 440-06, CSA S806-02, and shear-compression/tension mechanics.",
+     "p": "Sec. 5.5, pp. 1016-1017; Figs. 11-13"
+    },
+    "F2": {
+     "r": "Yes",
+     "e": "Conclusion 6 explicitly states the models are valid only within the range of input variables considered and may not extrapolate accurately; Conclusion 5 notes limitations (need for more data with identified failure modes and reliability calibration).",
+     "p": "Sec. 6, p. 1018"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level table or supplement is provided (only Table 1 summary statistics), so identical-input replicate/duplicate groups across training and test splits cannot be verified.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Sec. 2 includes one-way slabs (b up to 1000 mm) and Table 1 includes non-slender beams with a/d down to 1.78 (< 2.5) in both databases."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "The paper's own stated scope explicitly includes rectangular beams or one-way slabs without restricting a/d >= 2.5."
+    },
+    "F-INC": {
+     "r": "No",
+     "n": "Counts (128 + 69 = 197), Table 1 min-max ranges vs. Appendix A/B normalization denominators, and Table 2/4 vs. Table 7 metrics are consistent."
+    },
+    "F-SPIN": {
+     "r": "No",
+     "n": "Explicitly cautions against extrapolation beyond training ranges and notes reliability analysis is needed for design."
+    },
+    "F-RUN": {
+     "r": "NA",
+     "n": "Subtractive clustering and linear least-squares estimation are deterministic one-pass procedures."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Sec. 2 cites overlapping source reports from the same research groups (e.g., El-Sayed et al. 2006a and 2006b; Gross et al. 2003 and 2004)."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "Reports all 6 tested r values in Tables 2 and 4."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal is reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Assembled its own 197-beam database from primary literature (cites Nehdi et al. 2007 [S075] only as prior work)."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "No other ML model is trained on the same data/split (Bashir & Ashour 2012 NN in Table 7 is cited from literature)."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "Zero-order Takagi-Sugeno FIS with subtractive clustering is used as named."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Single train/test split used, not cross-validation."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S074": {
+   "items": {
+    "A1": {
+     "r": "Yes",
+     "e": "Appendices C and D list every individual specimen by source study and Beam ID (117 without stirrups, 46 with stirrups).",
+     "p": "App. C-D, pp. 161-164"
+    },
+    "A2": {
+     "r": "Partly",
+     "e": "States slender beams (a/d > 2.5) and reinforcement scope (FRP longitudinal only vs. FRP longitudinal + stirrups), but does not state failure mode restriction (shear failures only) or loading arrangement.",
+     "p": "Abstract, p. 151; Sec. 2.2, p. 152"
+    },
+    "A3": {
+     "r": "No",
+     "e": "Appendices C and D list only Beam ID and Vtest (plus code predictions), without specimen-level input parameters; Appendix B gives only per-study min-max ranges.",
+     "p": "App. B-D, pp. 161-164"
+    },
+    "A4": {
+     "r": "No",
+     "e": "None of the five preprocessing elements (duplicate check, outlier handling, missing values, scaling, or concrete strength/unit harmonization) are reported.",
+     "p": "Sec. 2.2, p. 152"
+    },
+    "A5": {
+     "r": "Unclear",
+     "e": "Abstract, Sec. 2.2, and Table 1 state 116 beams without stirrups (58 train + 58 validation), whereas Appendix B sums to 117 and Appendix C lists 117 specimens without explaining the discrepancy.",
+     "p": "Sec. 2.2, p. 152; Table 1, p. 153; App. B-C"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "Tables 1-2 define 14 parameters with units and ranges, but Table 2 footnote mislabels subscript fv as fy, parameters used in equations (Av, s, c, k, beta, theta) are absent from Tables 1-2, and the basis of concrete strength f'c (cylinder vs. cube) is not stated.",
+     "p": "Tables 1-2, p. 153; Sec. 4.1-4.3"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All inputs in the optimized equations (b, d, a/d, f'c, rho_fl, E_fl, Av, f_fv, E_fv, s, c, k, beta, theta) are design-stage geometric, material, or analytical parameters.",
+     "p": "Sec. 4.1-4.5, pp. 155-156"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Inputs are inherited directly from four established code/analytical shear models (ACI 440.1R-06, CSA S806-02, CSA S6-09, Reineck), and adding f'c to transverse equations is justified by stirrup confinement of concrete.",
+     "p": "Sec. 2.1, p. 152; Sec. 4.5, p. 156"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Defines Vc (concrete shear contribution) and Vfv (transverse FRP shear contribution) in kN, summed to total shear strength Vcal.",
+     "p": "Sec. 3.4, p. 154; App. C-D"
+    },
+    "D1": {
+     "r": "Yes",
+     "e": "States 50/50 partitioning by randomly selecting half of the tests from each literature source into training and validation: 58/58 (without stirrups) and 23/23 (with stirrups).",
+     "p": "Sec. 2.2, p. 152; Tables 1-2, p. 153"
+    },
+    "D2": {
+     "r": "Unclear",
+     "e": "Sec. 4 compares models on the validation database, but Sec. 3.4 and 4.1-4.5 test multiple equation forms (e.g., Eq. 7 vs 8, Eq. 22 vs 32, adding f'c, pairing Vc/Vfv) without stating whether form selection was performed solely on the training set or using validation results.",
+     "p": "Sec. 3.4, p. 154; Sec. 4.1-4.5, pp. 155-156"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Reports GA settings (Table 3), objective (target PF=1, minimize CoV), and final equations (Eqs. 7-34), but omits parameter search bounds and does not explicitly state that GA fitness was evaluated solely on training data.",
+     "p": "Sec. 3.2-3.3, pp. 153-154; Table 3"
+    },
+    "D4": {
+     "r": "Yes",
+     "e": "Tables 4-6 report mean PF (Vtest/Vcalc), SD, CoV (%), and AAE (%) on the validation database.",
+     "p": "Tables 4-6, p. 154"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Single 50/50 split and single GA run without reporting variability across folds, repeated splits, or random seeds.",
+     "p": "Sec. 2.2, p. 152; Sec. 4, p. 154"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against named editions (ACI 440.1R-06, CSA S806-02, CSA S6-09, Reineck 1991, Nehdi et al. 2007) on the validation database (Tables 5-6), but does not state how safety/resistance factors were treated in that comparison.",
+     "p": "Tables 5-6, p. 154"
+    },
+    "D7": {
+     "r": "No",
+     "e": "Only internal 50/50 split of the compiled databases is used.",
+     "p": "Sec. 2.2, p. 152"
+    },
+    "D8": {
+     "r": "No",
+     "e": "No overfitting control is described for GA, and training accuracy is not reported alongside validation accuracy.",
+     "p": "Sec. 4, p. 154"
+    },
+    "E1": {
+     "r": "Yes",
+     "e": "Provides complete closed-form equations with all fitted coefficients and exponents (Eqs. 7, 13-16, 18, 20, 22, 25-26, 28, 30-34) plus auxiliary formulas in Appendix A.",
+     "p": "Sec. 4.1-4.5, pp. 155-156; App. A"
+    },
+    "E2": {
+     "r": "Partly",
+     "e": "Names MATLAB version 7.5 R2007b in Ref. [45], but reports no random seeds.",
+     "p": "Sec. 3.1.1-3.1.3, pp. 152-153; Ref. [45], p. 165"
+    },
+    "F1": {
+     "r": "No",
+     "e": "No parametric, sensitivity, SHAP, or partial dependence study of model behavior is conducted (only brief remarks on fitted exponents of bd and f'c).",
+     "p": "Sec. 4.1.1, p. 155; Sec. 4.5, p. 156"
+    },
+    "F2": {
+     "r": "No",
+     "e": "No explicit range of validity is stated as a limit of use, and model limitations are not discussed.",
+     "p": "Sec. 6, p. 160"
+    }
+   },
+   "h": "Applies, >25% of records",
+   "hnote": "Sec. 2.2 randomly splits half of the tests from each source into training and validation without grouping replicates. Appendix C contains Gross 2001 (30 beams in 10 triplicates), Gross 2004 (12 beams in 4 triplicates), Tariq 2003 (12 beams in 6 pairs), El-Sayed 2006a/b duplicates (CN-3=CN-1.7 and GN-3=GN-1.7, 4 beams), and Matta 2008 (S3-2/3, S6-2/3, 4 beams): >=62 of 117 records (>52%).",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Appendix B & C include Li & Wang (2002) [25], which tested engineered cementitious composite (ECC, fiber-reinforced) beams."
+    },
+    "F-SCOPE-OWN": {
+     "r": "Yes",
+     "n": "Paper states scope is slender beams with a/d > 2.5 (Abstract, Sec. 2.2), yet Tables 1-2 and Appendix B include beams with a/d = 2.5 (e.g., [26], [36]) as well as ECC fiber-concrete beam [25]."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "Abstract/Sec. 2.2/Table 1 state 116 beams without stirrups (58+58) while Appendix B sums to 117 and Appendix C has 117 rows; App. C-D headers say 'CSA S806-09' instead of 'CSA S6-09'; Table 2 footnote uses 'fy' instead of 'fv'; p. 159 cites ACI CoV 24% vs 28.14% and optimized CoV 6% vs 25.92% in Table 5."
+    },
+    "F-SPIN": {
+     "r": "No",
+     "n": "Performs formal reliability calibration (Sec. 5) to derive resistance factors for target reliability index 3.5."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Genetic algorithm is stochastic, and only a single run is reported with no repeats or random seeds."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Appendix C includes identical duplicate beams from El-Sayed 2006a and 2006b (CN-3 = CN-1.7 at 125 kN; GN-3 = GN-1.7 at 78 kN) plus replicate series (Gross 2001/2004, Tariq 2003, Matta 2008)."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective fold or seed presentation reported."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal is reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Compiled its own databases from primary literature (cites Nehdi et al. 2007 [S075] only as a benchmark equation)."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "No other ML algorithm family is compared."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "GA-optimized code equations are used as named."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Single 50/50 split used, not cross-validation."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  },
+  "S075": {
+   "items": {
+    "A1": {
+     "r": "Partly",
+     "e": "Cites 5 source papers on p. 1035 for the 168-beam database (plus 4 papers for 18 beams in Fig. 1), but provides no specimen-level table linking specimens to sources.",
+     "p": "Experimental Database, p. 1035; Fig. 1, p. 1036"
+    },
+    "A2": {
+     "r": "Yes",
+     "e": "States (i) failure mode ('exhibited shear failure'), (ii) member type ('rectangular, simply supported beams and slabs'), and (iv) reinforcement scope (FRP longitudinal without stirrups; FRP stirrups with 72 FRP and 28 steel longitudinal bars).",
+     "p": "Experimental Database, p. 1035"
+    },
+    "A3": {
+     "r": "No",
+     "e": "No specimen-level data table, appendix, repository, or availability statement is provided (only summary statistics in Table 1).",
+     "p": "Table 1, p. 1035"
+    },
+    "A4": {
+     "r": "No",
+     "e": "None of the five preprocessing elements (duplicate check, outlier handling, missing values, scaling, or concrete strength/unit harmonization) are reported.",
+     "p": "Experimental Database, p. 1035"
+    },
+    "A5": {
+     "r": "Unclear",
+     "e": "Text (p. 1035) states 68 beams without stirrups in the database, whereas Table 3 evaluates only 50 beams without stirrups and Fig. 1 plots 18 'new' beams without explaining how the 50 vs. 18 subsets were determined.",
+     "p": "p. 1035; Table 3 & Fig. 1, p. 1036"
+    },
+    "B1": {
+     "r": "Partly",
+     "e": "Table 1 and text define parameters and units, but rho_fl and E_fl are only given as a product (no individual ranges), Table 1 COV for rho_fl*E_fl (0.53) and rho_fv*f_fv (0.95) omits % scaling, Es is omitted from text, and concrete strength basis (cylinder vs. cube) is not stated.",
+     "p": "p. 1035; Table 1"
+    },
+    "B2": {
+     "r": "Yes",
+     "e": "All inputs (d, bw, a/d, rho_fl, E_fl, Es, f'c, rho_fv, f_fv) are design-stage geometric and material properties.",
+     "p": "p. 1035; Eqs. 1-6, pp. 1035-1036"
+    },
+    "B3": {
+     "r": "Yes",
+     "e": "Justifies starting from Zsutty's (1971) empirical shear equation modified for FRP axial rigidity (E_fl/Es) and adding an FRP stirrup capacity term (rho_fv*f_fv).",
+     "p": "Genetic Algorithm Model, p. 1035"
+    },
+    "C1": {
+     "r": "Yes",
+     "e": "Defines concrete contribution Vcf (kN), stirrup contribution Vfv (kN), and nominal shear capacity Vn = Vcf + Vfv (kN).",
+     "p": "Abstract, p. 1033; Table 1, p. 1035"
+    },
+    "D1": {
+     "r": "No",
+     "e": "Does not report how the 50 vs. 18 beams without stirrups were partitioned, and uses all 100 beams with stirrups without a train/test split.",
+     "p": "pp. 1035-1036; Table 3"
+    },
+    "D2": {
+     "r": "No",
+     "e": "Table 3 evaluates the proposed equations on the training/development data (50 beams without stirrups and 100 beams with stirrups).",
+     "p": "Table 3, p. 1036"
+    },
+    "D3": {
+     "r": "Partly",
+     "e": "Table 2 reports GA settings (population, generations, selection, recombination, mutation) and text states the objective and final equations (Eqs. 3-6), but search bounds on C1-C4 and explicit training-subset scoping are not reported.",
+     "p": "Table 2, p. 1035; p. 1036"
+    },
+    "D4": {
+     "r": "No",
+     "e": "Table 3 reports AAE, mean, SD, and COV only on the development datasets (50 and 100 beams); the 18 unseen beams in Fig. 1 are shown only in a scatter plot with no numerical metrics.",
+     "p": "Table 3 & Fig. 1, p. 1036"
+    },
+    "D5": {
+     "r": "No",
+     "e": "Single GA run with no repeated splits, folds, or random-seed variability reported.",
+     "p": "pp. 1035-1036"
+    },
+    "D6": {
+     "r": "Partly",
+     "e": "Compares against named code editions (ACI 440.1R-03, ACI 440.1R-06, CSA S806-02, JSCE-97, ISIS Canada-01) with all strength reduction factors set to 1.0 (pp. 1034-1036), but on the development datasets (50 and 100 beams) rather than unseen test data.",
+     "p": "pp. 1034-1036; Table 3"
+    },
+    "D7": {
+     "r": "Partly",
+     "e": "Fig. 1 evaluates Eqs. (3) and (5) on 18 beams from 4 literature sources not used in development, but without an overlap check (El-Sayed 2005, 2006 is cited in both sets) and with results shown only in a figure.",
+     "p": "p. 1036; Fig. 1"
+    },
+    "D8": {
+     "r": "No",
+     "e": "No overfitting control is described for GA, and no training vs. test accuracy gap is reported or discussed.",
+     "p": "p. 1036"
+    },
+    "E1": {
+     "r": "Yes",
+     "e": "Provides complete closed-form design equations (Eqs. 5 and 6) with all coefficients and exponents.",
+     "p": "p. 1036"
+    },
+    "E2": {
+     "r": "No",
+     "e": "No software, library versions, or random seeds are reported.",
+     "p": "Whole paper"
+    },
+    "F1": {
+     "r": "Partly",
+     "e": "Conducts a parametric study for one variable only—FRP stirrup ratio rho_fv (0.00-0.35%) in Fig. 4—comparing its nonlinear trend with ACI 440, CSA S806, and 3 test beams.",
+     "p": "p. 1040; Fig. 4"
+    },
+    "F2": {
+     "r": "Partly",
+     "e": "Discusses data limitations (limited experimental data, need for further verification of stirrup effect), but states no explicit range of validity as a limit of use.",
+     "p": "p. 1040"
+    }
+   },
+   "h": "Not checkable (no specimen-level data)",
+   "hnote": "No specimen-level table or supplement is provided in the paper (only Table 1 summary statistics), so identical-input groups across training and test splits cannot be checked.",
+   "flags": {
+    "F-SCOPE": {
+     "r": "Yes",
+     "n": "Table 1 includes deep beams (a/d min 1.8 and 1.2 < 2.5); p. 1035 includes one-way slabs and 28 beams (out of 100 with stirrups) with steel longitudinal bars."
+    },
+    "F-SCOPE-OWN": {
+     "r": "No",
+     "n": "The paper's own stated scope on p. 1035 explicitly includes slabs and 28 beams with steel longitudinal reinforcement without restricting a/d >= 2.5."
+    },
+    "F-INC": {
+     "r": "Yes",
+     "n": "p. 1035 states 68 beams without stirrups while Table 3 reports 50 and Fig. 1 plots 18; Table 1 lists COV as 0.53 and 0.95 instead of %; Eqs. 5-6 use lowercase stress vcf/vfv without bw*d unlike Eqs. 1-4; p. 1035 omits 4 Japanese/stirrup sources used in Fig. 4/References."
+    },
+    "F-SPIN": {
+     "r": "No",
+     "n": "Notes experimental data are limited and further verification is needed (p. 1040)."
+    },
+    "F-RUN": {
+     "r": "Yes",
+     "n": "Genetic algorithm is stochastic, and only a single run is reported with no repeats or random seeds."
+    },
+    "F-DUP": {
+     "r": "Yes",
+     "n": "Database cites El-Sayed et al. (2005, 2006) which includes overlapping 2006a/2006b control beams, and cites El-Sayed et al. (2005, 2006) in both the development set (p. 1035) and the 18 'new' beams in Fig. 1 (p. 1036)."
+    },
+    "F-SEL": {
+     "r": "No",
+     "n": "No selective fold or seed presentation reported."
+    },
+    "F-OUT": {
+     "r": "No",
+     "n": "No outlier removal is reported."
+    },
+    "F-LIN": {
+     "r": "No",
+     "n": "Earliest study in the 22-study list (2007); compiled its own database."
+    },
+    "F-BASE": {
+     "r": "NA",
+     "n": "No other ML algorithm family is compared."
+    },
+    "F-FORM": {
+     "r": "No",
+     "n": "GA-optimized empirical equations are used as named."
+    },
+    "F-REFIT": {
+     "r": "NA",
+     "n": "Cross-validation was not used."
+    },
+    "F-COMP": {
+     "r": "No",
+     "n": "No companion report in the 22-study list."
+    }
+   },
+   "minutes": ""
+  }
+ }
+}

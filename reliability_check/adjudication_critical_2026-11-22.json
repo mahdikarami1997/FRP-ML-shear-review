@@ -1,0 +1,9 @@
+{"date":"2026-11-22","decided_by":"M. Karamipour (with Claude), after both blind audits (Neon, Hydrogen)",
+ "decisions":[
+ {"study":"S004","item":"D2","old":"Unclear","new":"No","rule":"D2(a)","evidence":"Table 10 / Fig. 21(e) p.17-19: GAM R2=0.924 plotted for ~all 156 beams (test set = 10% ~16 beams); no test-set metric reported. Inferred from figure; text does not say 'whole dataset'."},
+ {"study":"S004","item":"D4","old":"Unclear","new":"No","rule":"D4 No: only accuracy on all data","evidence":"Only all-data metrics (Table 10); Fig. 20 per-fold MAE bars only, described as training/validation stability."},
+ {"study":"S037","item":"D2 (without rule h)","old":"Yes (assumed)","new":"Unclear","rule":"D2 Unclear: data used to select run settings not stated","evidence":"p.5: 'To arrive at a parameterisation of GEP that offered sufficient precision... a number of different runs were performed.' Data used to judge precision not stated. With rule h: No (42% records in replicate groups)."},
+ {"study":"S009","item":"B2","old":"Unclear","new":"No","rule":"B2 No: post-test observation","evidence":"Table 2: theta 'angle between compressive stress and beam axis', 23-67 deg, mean 38.98, SD 8.85; outside design-code strut-angle limits, per-beam values => observed crack angle (inferred, not stated)."},
+ {"study":"S001","item":"D2","old":"Unclear","new":"Unclear","rule":"majority (Neon Unclear, Hydrogen Yes)","evidence":"kept"},
+ {"study":"S028","item":"B2","old":"Yes","new":"Yes","rule":"majority (Neon Yes, Hydrogen Unclear)","evidence":"Checked p.13 Eq.(2): variable read as 'D' by Hydrogen is lowercase d (effective depth), defined below Eq.(2) ('b, s, and d are expressed in mm')."}
+ ]}

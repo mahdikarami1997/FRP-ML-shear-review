@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these data or code, please cite the paper and this repository."
 type: dataset
 title: "Data and code: ML prediction of the shear capacity of FRP-reinforced concrete beams — systematic review and controlled demonstration"
-abstract: "Checklist ratings with supporting evidence and extraction data for 73 machine-learning studies on the shear capacity of FRP-reinforced concrete beams, and code and results of a controlled demonstration of the effect of the evaluation protocol on reported accuracy."
+abstract: "Checklist ratings with supporting evidence and extraction data for 75 machine-learning studies on the shear capacity of FRP-reinforced concrete beams, and code and results of a controlled demonstration of the effect of the evaluation protocol on reported accuracy."
 authors:
   - family-names: Karamipour
     given-names: Mahdi
@@ -14,8 +14,8 @@ keywords:
   - machine learning
   - systematic review
   - data leakage
-version: "1.1"
-date-released: "2026-11-20"
+version: "1.2"
+date-released: "2026-11-29"
 license:
   - MIT
   - CC-BY-4.0

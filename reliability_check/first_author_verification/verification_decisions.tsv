@@ -1,0 +1,35 @@
+id	existing	mahdi_form	final	reason
+S049|D4	Yes	Partly	Yes	TSTR: 304 real beams are the test set of GBR1; Table 6 test RMSE/MAE, Table 9 mean/SD/COV; TGAN contamination rated under D2 (decided 25 Nov)
+S058|D4	Unclear	No	Unclear	Table 7 subset not stated; near-zero MARS BIAS is a hint only (decided 25 Nov)
+S024|D2	Partly	Yes	Yes	Existing Partly came only from rule (h) (15% replicates); main analysis excludes rule h -> Yes (Mahdi correct; existing main value was a data error). With rule h stays Partly.
+S056|D2	Unclear	No	Unclear	Architecture choice data not stated; test metrics separate in Table 3 (decided 25 Nov)
+S074|D4	Yes	Partly	Yes	Tables 4-6 PF/SD/CoV/AAE on validation database; AAE Eq.(1) = MAPE (decided 25 Nov)
+S033|D4	Unclear	No	Unclear	Subset of Figs 7-10 not stated; S033 High via D2 anyway (decided 25 Nov)
+S046|D2	Unclear	No	Unclear	Normalisation before split does not count (rule); 10-fold CV data pool not stated (decided 25 Nov)
+RULE	-	-	-	D2(a) reading confirmed 25 Nov: (a) applies when the accuracy the paper presents as its result (abstract/conclusions/comparison with codes) is on data including training data, even if test metrics are reported elsewhere (existing practice). My manual's contrary sentence was wrong and is withdrawn.
+S080|D2	No	Partly	No	Per rule (a) reading: Table 5 CART 1.01/17.66/14.40 on all 216 = the abstract's comparison claim (decided 25 Nov)
+S009|D6	Partly	No	No	Headline-items check (26 Nov): Eurocode 2 edition not given; subset and safety factors not stated -> no element met
+S018|E1	Yes	Partly	Partly	Eq.(6) prints a(2) for a(1) and tanh on output vs identity stated in Sec 3.3 (spot-checked)
+S032|E1	Yes	Partly	Partly	Recomputation of Eqs.(5)-(15) does not reproduce Table 5 / Fig. 14c (Mahdi)
+S050|E1	Yes	Partly	Partly	Final model ELM-CRFOA weights not given; printed GMDH equation unit conflict (Ef MPa vs GPa) (Mahdi)
+S055|E1	Yes	Partly	Partly	Sign of sin term differs between Table 4 Eq.(6) and worked example p.16 (R1 rule) (Mahdi)
+S062|A3	Unclear	No	No	Summary statistics only; no availability statement (Mahdi)
+S076|E1	Yes	Partly	Partly	beta6 12.996 in text vs 12.966 in Eq.(5) (R1 rule)
+S079|A3	Yes	Partly	Partly	'Data will be made available on request'; tabulated beams omit effective depth (Mahdi)
+S052|D2	No	Unclear	No	Rule (a) headline: abstract 95.5% on all 216 (25 Nov)
+S001|D2	Unclear	No	No	Fig. 4 p.7: test set feeds comparative evaluation and selection of ensemble members (g) (26 Nov)
+S008|D2	Unclear	No	Unclear	Rule 26 Nov: no partition described -> Unclear (literal rule; applies also to S015, S055)
+S008|D4	Unclear	No	Unclear	Same rule
+S055|D2	Unclear	No	Unclear	Same rule (GA expressions: subset of 'fitness metrics' not stated)
+S055|D4	Unclear	No	Unclear	Same rule
+S038|D2	Unclear	No	Unclear	Table 8 = calibration fit of intermediate equation; 13 new beams, presence in database not stated (26 Nov, batch)
+S044|D4	Yes	No	Yes	Table 3 validation R2/RMSE/mean/SD/CoV; contamination under D2 (batch)
+S048|D2	Unclear	Yes	No	Headline R 0.97 = All(216) column, repeated in code comparison p.7076 (batch)
+S054|D2	Unclear	No	Unclear	Main analysis excludes rule h; input selection by training RMSE (batch)
+S071|D2	No	Yes	No	(b): fixed hyperparameters evaluated on 200 Monte Carlo re-splits without re-tuning (batch)
+S072|D2	No	Yes	No	(d): GWO scenario chosen on reported CV score; GWO fitness data not stated (batch)
+S073|D4	Yes	Partly	Yes	Tables 2/4 test Mean, COV, MAPE (batch)
+S074|D2	Unclear	No	No	(b): equation form chosen on validation database (Table 4 'development', Tables 4-6 on validation) (batch)
+S078|D4	Partly	No	Partly	Mean/SD/COV on 163 external beams, no error metric (batch)
+S065|D2	Unclear	No	Unclear	Unit of assessment kept = ANN (Mahdi 26 Nov, consistent with the other 19 items); architecture choice data not stated; (c) not supported
+S065|D4	Yes	Partly	Yes	Unit = ANN: testing AAE 5.89% (=MAPE, Eq.17), mean 1.02, STDV 0.08, COV 7.87% (Table 2)

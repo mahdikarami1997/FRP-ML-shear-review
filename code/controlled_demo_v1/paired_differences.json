@@ -1,0 +1,48 @@
+{
+  "n_paired_seeds": 100,
+  "R2: P1_leaky_tuned_on_test minus P4": {
+    "median": 0.205,
+    "share_of_seeds_where_P_better": 0.85
+  },
+  "R2: P2_random_split minus P4": {
+    "median": 0.162,
+    "share_of_seeds_where_P_better": 0.77
+  },
+  "R2: P3_replicate_grouped minus P4": {
+    "median": 0.172,
+    "share_of_seeds_where_P_better": 0.83
+  },
+  "R2: P1 minus P2": {
+    "median": 0.022
+  },
+  "MAPE: P1_leaky_tuned_on_test minus P4": {
+    "median": -11.506,
+    "share_of_seeds_where_P_better": 0.97
+  },
+  "MAPE: P2_random_split minus P4": {
+    "median": -10.117,
+    "share_of_seeds_where_P_better": 0.94
+  },
+  "MAPE: P3_replicate_grouped minus P4": {
+    "median": -10.025,
+    "share_of_seeds_where_P_better": 0.97
+  },
+  "MAPE: P1 minus P2": {
+    "median": -0.772
+  },
+  "cov_ratio: P1_leaky_tuned_on_test minus P4": {
+    "median": -12.751,
+    "share_of_seeds_where_P_better": 0.86
+  },
+  "cov_ratio: P2_random_split minus P4": {
+    "median": -9.105,
+    "share_of_seeds_where_P_better": 0.78
+  },
+  "cov_ratio: P3_replicate_grouped minus P4": {
+    "median": -6.755,
+    "share_of_seeds_where_P_better": 0.72
+  },
+  "cov_ratio: P1 minus P2": {
+    "median": -0.973
+  }
+}

@@ -1,0 +1,62 @@
+{
+ "all|XGB": {
+  "P1_minus_P2_R2_median": 0.041,
+  "P2_minus_P4_R2_median": 0.181,
+  "P4_minus_P2_MAPE_median": 9.2,
+  "P4_worse_than_P2_in": 100,
+  "ML_minus_CSA_MAPE_P2_median": -7.7,
+  "ML_better_than_CSA_P2_in": 100,
+  "ML_minus_CSA_MAPE_P4_median": 1.1,
+  "ML_better_than_CSA_P4_in": 43
+ },
+ "all|MLP": {
+  "P1_minus_P2_R2_median": 0.062,
+  "P2_minus_P4_R2_median": 0.218,
+  "P4_minus_P2_MAPE_median": 12.2,
+  "P4_worse_than_P2_in": 96,
+  "ML_minus_CSA_MAPE_P2_median": -5.5,
+  "ML_better_than_CSA_P2_in": 96,
+  "ML_minus_CSA_MAPE_P4_median": 4.8,
+  "ML_better_than_CSA_P4_in": 21
+ },
+ "all|SVR": {
+  "P1_minus_P2_R2_median": 0.077,
+  "P2_minus_P4_R2_median": 0.329,
+  "P4_minus_P2_MAPE_median": 12.8,
+  "P4_worse_than_P2_in": 99,
+  "ML_minus_CSA_MAPE_P2_median": -4.2,
+  "ML_better_than_CSA_P2_in": 86,
+  "ML_minus_CSA_MAPE_P4_median": 8.2,
+  "ML_better_than_CSA_P4_in": 13
+ },
+ "slender|XGB": {
+  "P1_minus_P2_R2_median": 0.021,
+  "P2_minus_P4_R2_median": 0.194,
+  "P4_minus_P2_MAPE_median": 8.2,
+  "P4_worse_than_P2_in": 98,
+  "ML_minus_CSA_MAPE_P2_median": -3.4,
+  "ML_better_than_CSA_P2_in": 93,
+  "ML_minus_CSA_MAPE_P4_median": 5.1,
+  "ML_better_than_CSA_P4_in": 12
+ },
+ "slender|MLP": {
+  "P1_minus_P2_R2_median": 0.035,
+  "P2_minus_P4_R2_median": 0.14,
+  "P4_minus_P2_MAPE_median": 10.6,
+  "P4_worse_than_P2_in": 95,
+  "ML_minus_CSA_MAPE_P2_median": -1.9,
+  "ML_better_than_CSA_P2_in": 85,
+  "ML_minus_CSA_MAPE_P4_median": 7.7,
+  "ML_better_than_CSA_P4_in": 3
+ },
+ "slender|SVR": {
+  "P1_minus_P2_R2_median": 0.049,
+  "P2_minus_P4_R2_median": 0.135,
+  "P4_minus_P2_MAPE_median": 8.4,
+  "P4_worse_than_P2_in": 91,
+  "ML_minus_CSA_MAPE_P2_median": 0.2,
+  "ML_better_than_CSA_P2_in": 47,
+  "ML_minus_CSA_MAPE_P4_median": 7.7,
+  "ML_better_than_CSA_P4_in": 1
+ }
+}

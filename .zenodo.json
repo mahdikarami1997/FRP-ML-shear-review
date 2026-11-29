@@ -1,9 +1,22 @@
 {
   "title": "Data and code: ML prediction of the shear capacity of FRP-reinforced concrete beams — systematic review and controlled demonstration",
   "upload_type": "dataset",
-  "description": "Checklist ratings with supporting evidence and extraction data for 73 machine-learning studies on the shear capacity of FRP-reinforced concrete beams, and code and results of a controlled demonstration of the effect of the evaluation protocol on reported accuracy.",
-  "creators": [{"name": "Karamipour, Mahdi"}, {"name": "Sharifi, Yasser"}],
-  "keywords": ["fiber-reinforced polymer bars", "shear strength", "machine learning", "systematic review", "data leakage"],
+  "description": "Checklist ratings with supporting evidence and extraction data for 75 machine-learning studies on the shear capacity of FRP-reinforced concrete beams, the data of the reliability checks (first-author verification and AI consistency check), and code and results of a controlled demonstration (three model families, all and slender beams, CSA S806-12 baseline) of the effect of the evaluation protocol on reported accuracy.",
+  "creators": [
+    {
+      "name": "Karamipour, Mahdi"
+    },
+    {
+      "name": "Sharifi, Yasser"
+    }
+  ],
+  "keywords": [
+    "fiber-reinforced polymer bars",
+    "shear strength",
+    "machine learning",
+    "systematic review",
+    "data leakage"
+  ],
   "license": "cc-by-4.0",
-  "version": "1.0"
+  "version": "1.2"
 }

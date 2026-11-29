@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verification Manual</title><style>body{max-width:860px;margin:0 auto;padding:16px;font:15px/1.55 system-ui,sans-serif;color:#1d1d1b;background:#fff}h1{font-size:20px}h3{color:#1f5f99;border-top:1px solid #ddd;padding-top:12px}li{margin:3px 0}</style></head><body><h1>Manual for the critical-item verification (B2, D2, D4, rule h)</h1><p>Karamipour &amp; Sharifi review, revision R1. Rules from Table S3 of the supplementary material; explanations and examples added for the first author. Do not use AI tools while rating.</p><section><h3>Before you start (applies to every item)</h3>
+<ol>
+<li><b>Rate the right model.</b> Rate the final model the authors propose, i.e. the one named in the abstract or conclusions. If the main product is a closed-form (regression or symbolic) equation, the equation is the model. If the paper only used cross-validation or repeated random splits and never refitted a final model, rate the configuration named in the abstract.</li>
+<li><b>Rate only what is written.</b> Use only the paper and any supplement you can access. Do not assume the authors did the usual thing. If they do not say it, it was not done, or it is unknown.</li>
+<li><b>Judge data subsets by what they were used for, not by their names.</b> Many papers call the final hold-out set the "validation set". Ask: which data were used to fit the model, which were used to choose settings, and on which data was the reported accuracy computed?</li>
+<li><b>Order of decision (very important).</b>
+ <ol type="a"><li>If any <b>No</b> condition is met → <b>No</b>, even if something else looks good.</li>
+ <li>Otherwise, if information needed to check a condition is missing → <b>Unclear</b>.</li>
+ <li>Otherwise apply the Partly and Yes rules. If both a Yes and a Partly condition apply → <b>Partly</b>.</li></ol></li>
+<li><b>Where to look.</b> In this order: the abstract (to identify the final model), the Methods sections on the database, inputs, data splitting and hyperparameter tuning, the results tables and figures, then the conclusions and any supplement or appendix. Use the PDF search (Ctrl+F) for words such as <i>test</i>, <i>validation</i>, <i>split</i>, <i>fold</i>, <i>cross</i>, <i>tun</i>, <i>optimi</i>, <i>trial</i>, <i>best</i>, <i>seed</i>, <i>run</i>, <i>input</i>, <i>feature</i>, <i>COV</i>, <i>mean</i>.</li>
+<li><b>Write the note every time.</b> Short form is fine, for example: <i>"p.6 Sec 3.2: 70/15/15 split; tuning by Optuna on validation set; Table 5 test R² 0.95."</i> If your rating differs from the existing one, also write why. The note is your evidence that you checked the paper.</li>
+<li><b>Use "Not sure"</b> rather than guessing. These rows will be discussed afterwards.</li>
+<li><b>Suggested routine per study (about 8–12 min):</b> (1) abstract → final model; (2) input table → B2; (3) data and tuning paragraphs → D2; (4) results table → D4; (5) write notes.</li>
+</ol></section><section><h3>B2 — Are all inputs known at the design stage?</h3>
+<p><b>Idea:</b> a design model is used before a beam exists. Every input must be something an engineer knows when designing the beam. If one input can only be obtained by testing the beam, the reported accuracy is not achievable in practice.</p>
+<p><b>Steps</b></p>
+<ol>
+<li>Find the full list of inputs of the final model (usually a table of variables, the input layer, the feature list, or the variables of the final equation).</li>
+<li>For each input ask: <i>could I know this value before the beam is built and tested?</i></li>
+<li>Design-stage inputs (OK): geometry (b, d, h, span, a/d), material properties (f'c, FRP modulus Ef, tensile strength), reinforcement details (ρf, FRP type, stirrup ratio, spacing, stirrup strength or modulus), loading arrangement. Capacities predicted by design codes are also legitimate inputs.</li>
+<li>Test results (not OK): measured crack angle or crack width, strain at failure, the failure mode, the cracking load, or any quantity computed from the measured capacity (e.g. a normalised measured shear).</li>
+</ol>
+<p><b>Rating</b></p>
+<ul>
+<li><b>Yes</b>: all inputs are design-stage quantities.</li>
+<li><b>No</b>: at least one input is a test result or post-test observation.</li>
+<li><b>Unclear</b>: the inputs are described too thinly to judge, or the name of a variable conflicts with its symbol or unit (e.g. a variable called a ratio but given in MPa). The original rule required a second reading at least three days later for such cases: mark <b>Not sure</b>, come back to it another day, then decide.</li>
+</ul>
+<p><b>Common traps:</b> a correlation table or figure that includes the measured shear V is not an input; check what is actually fed to the model. A variable named only by a symbol (e.g. "D") must be checked in the text to see whether it is geometric (depth) or something else.</p></section><section><h3>D2 (main analysis) — Is the reported accuracy free from data leakage?</h3>
+<p><b>Idea:</b> the test data must not influence the model in any way before the final evaluation. If test data were used to fit, tune, choose or edit anything, the reported test accuracy is optimistic.</p>
+<p><b>Important:</b> in this row <b>ignore rule (h)</b> (replicate specimens with identical inputs in both training and test). Rule (h) has its own row for six studies.</p>
+<p><b>Step 1 – Map the data.</b> Write down the subsets and what each was used for: fitting (training), choosing settings (validation / inner CV), reporting accuracy (test / outer CV). Judge by use, not by name.</p>
+<p><b>Step 2 – Check the No conditions (a)–(g).</b> If any applies → <b>No</b>.</p>
+<ol type="a">
+<li>The accuracy presented as the model's performance is computed on data that include training data (e.g. only the whole-database accuracy is given as the model's accuracy). If training and test accuracy are both reported separately, judge the test accuracy; this is my reading of the rule.</li>
+<li>Settings were chosen on the data whose accuracy is reported: hyperparameters, optimizer settings, architecture (number of neurons or layers), number of epochs, run settings; or a metaheuristic optimizer's fitness was computed on these data; or settings fixed in one search were then evaluated on repeated re-splits of the same database without re-tuning. Typical wording: <i>"the network with the lowest test error was selected"</i>, <i>"trial and error, comparing test R²"</i>.</li>
+<li>Target-based input selection (e.g. inputs chosen by their correlation with V), oversampling, augmentation, or a one-off hyperparameter search was done on data that include the later test data (e.g. on the whole database before splitting). A correlation heat map alone, not used to choose inputs, is not selection.</li>
+<li>Cross-validation-only studies: the reported CV score was also used for tuning or choosing the model, without nested cross-validation.</li>
+<li>Databases with finite-element (FE) records: training data contain FE records generated from (or by a model calibrated on) test beams, or the reverse.</li>
+<li>The split, random seed or run was chosen, re-drawn or edited after seeing the test error (e.g. <i>"best of 10 runs"</i> judged on test data, <i>"repeated until R² &gt; 0.9"</i>, outliers removed from the test set after evaluation).</li>
+<li>Ensemble weights, a meta-learner, switching thresholds, or the choice of ensemble members were fitted or chosen on test data.</li>
+</ol>
+<p><b>Step 3 – Missing information.</b> If no No condition applies, but the paper does not say which data were used for tuning, model selection or the optimizer's fitness (or where FE records were placed) → <b>Unclear</b>.</p>
+<p><b>Step 4 – Partly.</b> The only issue is a choice among <b>two or three</b> configurations of the <b>same</b> algorithm on the reported score, and all other tuning is clean. (Choosing among more configurations on the reported score falls under (b) → No; this boundary is my reading of the rule.)</p>
+<p><b>Step 5 – Yes.</b> An independent test set, or the outer loop of nested cross-validation, was used only once for the final evaluation, with all tuning done on training data (e.g. CV inside the training set); or no tuning at all (library defaults stated) with a single hold-out test set.</p>
+<p><b>Not leakage (do not rate No for these):</b> scaling/normalisation fitted on the whole database; comparing models of <b>different</b> algorithm families (e.g. XGBoost vs ANN vs SVR), each tuned without test data, on one test set; comparison with published models or codes.</p></section><section><h3>D4 — Is the accuracy on unseen data reported, with the subset stated?</h3>
+<p><b>Idea:</b> readers must be able to see how the model performs on data not used for fitting, with enough statistics to judge error, bias and scatter. Whether those data were contaminated is judged under D2, not here.</p>
+<p><b>Unseen data</b> = the test set, the outer cross-validation folds, or the test folds of a k-fold cross-validation.</p>
+<p><b>Steps</b></p>
+<ol>
+<li>Find the results table(s) or figure(s) for the final model.</li>
+<li>Check that the test (unseen) results are given <b>separately</b> from the training results, and that each number is clearly tied to a stated subset.</li>
+<li>Check for (a) at least one error metric: RMSE, MAE or MAPE; and (b) a measure of bias and scatter for the test data: normally the mean and the coefficient of variation (or standard deviation) of Vexp/Vpred.</li>
+</ol>
+<p><b>Rating</b></p>
+<ul>
+<li><b>Yes</b>: test results separate from training, with both (a) and (b).</li>
+<li><b>Partly</b>: only R² or r; error metrics without (b); (b) given only for the whole database; predictions for unseen specimens listed without metrics; or metrics pooled with FE records.</li>
+<li><b>No</b>: only the accuracy on training data or on all data.</li>
+<li><b>Unclear</b>: the reported metrics are not tied to a stated subset (you cannot tell whether a number is training, test or all data).</li>
+</ul>
+<p><b>Traps:</b> "values can be derived" means simple arithmetic from numbers stated in the paper; if the paper lists test predictions you would need to compute statistics from, that is Partly ("listed without metrics"). A figure showing Vexp/Vpred points without a stated mean and COV does not give (b).</p></section><section><h3>D2 with rule (h) — sensitivity analysis (6 studies only)</h3>
+<p><b>What to answer:</b> the D2 rating you would give <b>if rule (h) is also applied</b>, i.e. your main-row D2 decision plus the replicate check below. If your main D2 is already No, answer No here too.</p>
+<p><b>Idea:</b> some databases contain replicate specimens: two or more beams with exactly the same inputs (same b, d, a/d, f'c, ρf, Ef, …) but slightly different measured V. If members of such a group are on both the training and the test side, the model is tested partly on beams it has effectively seen.</p>
+<p><b>Steps</b></p>
+<ol>
+<li>Open the study's specimen-level data (appendix table, supplement or data file named in the evidence).</li>
+<li>Sort the records by all input columns (Excel is fine; no AI). Find groups whose input values are <b>exactly identical</b> in every input. Only identical input vectors count; the same beam entered twice with different values is a duplicate issue, not rule (h).</li>
+<li>Check whether the groups were kept together in the split. If the split was random (or odd/even, or random per source) <b>without grouping</b>, the practice used so far was to treat the groups as split across training and test. If the paper lists which records were in the test set, use that list instead.</li>
+<li>Compute: (records in identical-input groups that are split) ÷ (all modelling records).</li>
+</ol>
+<p><b>Rating</b></p>
+<ul><li><b>No</b>: more than 25% of the modelling records.</li>
+<li><b>Partly</b>: more than 0% and at most 25% (unless the main D2 is lower).</li>
+<li>If 0%: answer the same as your main D2 rating.</li></ul>
+<p>Write the counts in the note, e.g. <i>"Appendix A: 38 groups, 105/250 = 42%, random 200/50 split, no grouping."</i></p></section></body></html>
