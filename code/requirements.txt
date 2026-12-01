@@ -1,7 +1,5 @@
-python==3.10
 numpy
 pandas
 openpyxl
-matplotlib
 xgboost==3.2.0
 scikit-learn==1.7.2

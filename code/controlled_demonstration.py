@@ -1,21 +1,21 @@
-"""
-Controlled demonstration v2 (Paper A, revision R1; reviewer comments 3 and 4).
+"""Controlled demonstration: effect of the evaluation protocol on the accuracy of three
+machine-learning models (XGBoost, MLP, SVR) for the shear capacity of FRP-RC beams without stirrups.
 
-Changes from v1 (18 Nov 2026):
-  * target: ln(V) for every ML model, back-transformed (v1: V for XGBoost)
-  * three model families: XGBoost (tree ensemble), MLP (ANN), SVR with RBF kernel (kernel method)
-  * random hyperparameter search with N_CFG configurations per model in every run (v1: 8-point grid)
-  * two databases: all 451 beams, and the slender subset (a/d >= 2.5, 354 beams)
-  * design-code baseline: CSA S806-12 (phi_c = 1, lambda = 1) evaluated on exactly the same test beams
-Protocols (unchanged):
-  P0 apparent  : tuned by 5-fold CV on all data, accuracy on the same data            -> D2(a) No
-  P1 leaky     : random 80/20 split; configuration chosen by its TEST score             -> D2(b) No
-  P2 random    : same split; configuration chosen by 5-fold CV inside the training set  -> D2 Yes, D7 No
-  P3 replicate : as P2 but beams with identical inputs kept together                    -> D2(h) respected
-  P4 study     : whole source papers held out (~20% of beams); GroupKFold CV by paper   -> D7 source-independent
-Usage:
-  python controlled_demo_v2.py --reps 100 --budget 540     (resumable; one CSV per (dataset, seed) task in parts/)
-  python controlled_demo_v2.py --summarise
+Protocols
+  P0  training and evaluation on all data (hyperparameters by 5-fold CV on all data)
+  P1  random 80/20 split; hyperparameters chosen by their accuracy on the test set
+  P2  random 80/20 split; hyperparameters chosen by 5-fold CV within the training set
+  P3  as P2, with beams of identical inputs always kept in the same set
+  P4  whole source papers (about 20% of the beams) held out; CV grouped by paper
+Baseline: CSA S806-12, members without shear reinforcement, nominal resistance, on the same test beams.
+Subsets: all 451 beams and the slender beams (a/d >= 2.5, 354 beams). 100 repetitions (seeds 0-99).
+
+Usage
+  python controlled_demonstration.py --reps 100
+      Each run is saved in parts/. The call stops after --budget seconds (default 540);
+      run it again until no tasks are left.
+  python summarise_demonstration.py
+      Writes ../results/controlled_demonstration_results.xlsx.
 """
 import argparse, os, time, json, warnings
 import numpy as np, pandas as pd
@@ -23,8 +23,7 @@ from multiprocessing import Pool
 warnings.filterwarnings("ignore")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DB = os.path.join(HERE, "..", "..", "..", "..", "09_NEW_FRP-Shear-Benchmark", "Data",
-                  "v1.0_FROZEN_2026-11-18", "FRP_shear_database_clean.xlsx")
+DB = os.path.join(HERE, "..", "data", "beam_database_451.xlsx")
 PARTS = os.path.join(HERE, "parts")
 N_CFG = 60
 TEST_FRAC = 0.2

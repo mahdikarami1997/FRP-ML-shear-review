@@ -1,3 +1,0 @@
-# First-author verification (revision R1)
-
-The first author re-rated all 225 critical-item ratings (B2, D2, D4) plus 6 ratings under the replicate rule from the full texts, without AI assistance and before viewing the existing ratings (form and manual included; export critical_verification_2026-11-24-13-49.json: first_choice = rating before viewing, rating = final entry). Agreement of first choices with the existing ratings: 186/231 (80.5%); 184/225 critical (81.8%, Cohen's kappa 0.73). Disagreements were resolved against the decision rules (verification_decisions.tsv). The A3, D6 and E1 ratings were checked against the full texts (not blind); 8 of 225 were changed (listed in verification_decisions.tsv).
